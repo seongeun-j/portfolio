@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커피수혈 카페</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #334b37; background: linear-gradient(145deg, #eaf3e7, #f9f7ec 55%, #e1ecdd); min-height: 100vh; }
+        header { text-align: center; padding: 62px 20px 38px; }
+        .eyebrow { letter-spacing: 4px; font-size: 12px; color: #718b70; font-weight: bold; }
+        h1 { font-size: clamp(30px, 6vw, 46px); margin: 14px 0 10px; }
+        .subtitle { color: #7a8976; font-size: 15px; }
+        main { max-width: 850px; margin: 0 auto 70px; padding: 0 20px; }
+        .card { display: grid; grid-template-columns: 1fr 1fr; background: #fffef9; border-radius: 26px; overflow: hidden; box-shadow: 0 16px 42px rgba(50, 75, 47, .12); }
+        .photo { min-height: 360px; background: #dce8d5; display: flex; justify-content: center; align-items: center; padding: 24px; }
+        .photo img { width: 100%; max-width: 330px; height: 310px; object-fit: cover; border-radius: 18px; }
+        .details { padding: 38px 32px; }
+        .tag { display: inline-block; background: #e8f1e4; color: #4d7450; border-radius: 20px; padding: 7px 13px; font-size: 12px; }
+        h2 { margin: 18px 0 24px; font-size: 26px; }
+        ul { padding: 0; margin: 0; list-style: none; }
+        li { display: flex; justify-content: space-between; gap: 15px; padding: 14px 0; border-bottom: 1px solid #e9eee5; font-size: 14px; }
+        li span:first-child { color: #7c8d79; }
+        li span:last-child { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+        .note { margin-top: 24px; color: #799078; font-size: 13px; line-height: 1.8; }
+        footer { text-align: center; color: #81917c; font-size: 12px; padding: 0 20px 35px; }
+        @media (max-width: 650px) { header { padding-top: 45px; } .card { grid-template-columns: 1fr; } .photo { min-height: 260px; } .photo img { height: 240px; } .details { padding: 28px 25px; } }
+    </style>
+</head>
+<body>
+    {% include "_practice_nav.html" %}
+<header>
+        <div class="eyebrow">NATURE & COFFEE</div>
+        <h1>🌿 커피수혈 카페</h1>
+        <p class="subtitle">자연처럼 편안한 공간, 향긋한 커피 한 잔</p>
+    </header>
+    <main>
+        <section class="card">
+            <div class="photo">
+                <img src="/static/images/커피사진.png" alt="커피 사진" width="300">
+            </div>
+            <div class="details">
+                <span class="tag">🍃 TODAY'S MENU</span>
+                <h2>메뉴판</h2>
+                <ul>
+                    {% for i in items %}<li>{{ i }}</li>{% endfor %}
+                </ul>
+                <p class="note">☘️ 바쁜 하루 속, 잠시 쉬어가는 커피 한 잔을 즐겨보세요.</p>
+            </div>
+        </section>
+    </main>
+    <footer>© 커피수혈 카페 · A little moment of nature</footer>
+</body>
+</html>

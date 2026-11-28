@@ -1,0 +1,1582 @@
+/* ========================================
+   01. 색상 및 테마
+======================================== */
+
+:root {
+    --background: #F5F5F4;
+    --surface: #FFFFFF;
+    --sidebar: #ECECEA;
+    --text: #29292F;
+    --subtext: #505058;
+    --muted: #686870;
+    --blue: #565B83;
+    --blue-soft: #EDEDF5;
+    --green: #42654D;
+    --green-soft: #EAF1EB;
+    --gold: #735C2C;
+    --gold-soft: #F4F0E5;
+    --border: #DCDCE0;
+    --line: #A8A8B2;
+    --sidebar-width: 290px;
+    --inset: #F7F7F7;
+}
+
+body.dark {
+    --background: #19191C;
+    --surface: #242428;
+    --sidebar: #1E1E22;
+    --text: #E2E1E6;
+    --subtext: #C3C1C9;
+    --muted: #A5A3AD;
+    --blue: #B8B6D5;
+    --blue-soft: #34333F;
+    --green: #B0C6B4;
+    --green-soft: #303B32;
+    --gold: #D0C19F;
+    --gold-soft: #3D382E;
+    --border: #5A5A63;
+    --line: #A3A2AD;
+    --inset: #202024;
+}
+
+/* ========================================
+   02. 기본 설정
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Pretendard, "Malgun Gothic", Arial, sans-serif;
+
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+p {
+    color: var(--subtext);
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.5;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+.blue-card {
+    background: var(--blue-soft);
+}
+
+.green-card {
+    background: var(--green-soft);
+}
+
+.gold-card {
+    background: var(--gold-soft);
+}
+
+/* ========================================
+   03. 사이드바
+======================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    padding: 30px 18px;
+
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.logo-description {
+    font-size: 20px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.sidebar-profile {
+    margin: 0 0 35px;
+}
+
+.profile-icon {
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--blue-soft);
+    color: var(--blue);
+
+    border-radius: 10px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.sidebar-profile h3 {
+    font-size: 27px;
+}
+
+.sidebar-profile p {
+    font-size: 20px;
+}
+
+.nav-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 8px;
+    margin-bottom: 5px;
+
+    border-left: 3px solid transparent;
+    border-radius: 4px;
+}
+
+.nav-link span {
+    color: var(--muted);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-left-color: var(--blue);
+}
+
+.nav-link.active {
+    font-weight: 700;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+#theme-toggle {
+    width: 100%;
+    padding: 10px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 22px;
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 21px;
+    color: var(--muted);
+}
+
+.status span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* ========================================
+   04. 본문
+======================================== */
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 0 40px;
+}
+
+.section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 36px 0;
+
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 20px;
+}
+
+.section-label {
+    color: var(--blue);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 18px;
+}
+
+.section > h2 {
+    margin-bottom: 10px;
+}
+
+.section-description {
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.guide-text {
+    color: var(--muted);
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.subheading {
+    margin: 30px 0 15px;
+}
+
+.category-label {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.note {
+    font-size: 21px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* ========================================
+   05. 자기소개
+======================================== */
+
+.hero {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 28px;
+    border-top: 4px solid var(--blue);
+}
+
+.profile-layout {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.photo-frame {
+    width: 130px;
+    height: 165px;
+
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+
+    background: var(--blue-soft);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-frame img[hidden] {
+    display: none;
+}
+
+.photo-frame.has-photo .photo-placeholder {
+    display: none;
+}
+
+.photo-placeholder {
+    font-size: 21px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.eyebrow {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 1.5px;
+}
+
+.profile-info h1 {
+    font-size: 42px;
+    margin: 3px 0;
+}
+
+.english-name {
+    font-size: 22px;
+    color: var(--muted);
+}
+
+.job-title {
+    font-size: 23px;
+    color: var(--blue);
+    margin-top: 4px;
+}
+
+.slogan {
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+.intro-block {
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.intro-block h3 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.intro-block p {
+    font-size: 24px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.metric-card {
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.metric-card p {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.metric-card .metric-value {
+    font-size: 35px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.metric-card small {
+    font-size: 20px;
+    color: var(--muted);
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.tag-list span {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 21px;
+}
+
+/* ========================================
+   06. 경험
+======================================== */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    gap: 15px;
+    align-items: start;
+}
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-left: 2px solid var(--line);
+    padding-left: 16px;
+}
+
+.experience-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 13px 16px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.experience-card::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: -23px;
+
+    width: 10px;
+    height: 10px;
+    background: var(--line);
+    border: 2px solid var(--background);
+    border-radius: 50%;
+}
+
+.experience-card.selected,
+.experience-card:hover {
+    background: var(--green-soft);
+    border-color: var(--green);
+}
+
+.experience-card.selected::before {
+    background: var(--green);
+}
+
+.card-number {
+    font-size: 20px;
+    color: var(--green);
+}
+
+.experience-card strong {
+    font-size: 25px;
+}
+
+.experience-card small {
+    font-size: 21px;
+    color: var(--muted);
+}
+
+.detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 23px;
+}
+
+.detail-label {
+    font-size: 20px;
+    color: var(--blue);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.detail-panel h3 {
+    margin: 6px 0 12px;
+}
+
+.detail-panel p {
+    font-size: 23px;
+}
+
+.detail-group {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.detail-group h4 {
+    margin-bottom: 5px;
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.value-card {
+    padding: 17px;
+    background: var(--surface);
+    border-radius: 9px;
+    border-top: 3px solid var(--green);
+}
+
+.value-card > span {
+    color: var(--green);
+    font-size: 21px;
+}
+
+.value-card h4 {
+    font-size: 23px;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.value-card strong {
+    font-size: 23px;
+}
+
+.value-card p {
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.interest-card {
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.interest-card h3 {
+    font-size: 29px;
+    margin: 7px 0;
+}
+
+.interest-card p {
+    font-size: 23px;
+}
+
+.interest-card small {
+    display: block;
+    margin-top: 12px;
+    font-size: 21px;
+    color: var(--muted);
+}
+
+/* ========================================
+   07. 기술 영역
+======================================== */
+
+.skill-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.skill-legend span {
+    font-size: 21px;
+    color: var(--muted);
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.learning {
+    background: var(--gold);
+}
+
+.practice {
+    background: var(--blue);
+}
+
+.applied {
+    background: var(--green);
+}
+
+.technical-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.technical-group {
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.technical-group h3 {
+    font-size: 27px;
+    margin: 5px 0 15px;
+}
+
+.skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.skill-row {
+    display: block;
+    width: 100%;
+    padding: 12px;
+
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.skill-row:hover,
+.skill-row.selected {
+    border-color: var(--blue);
+    box-shadow: inset 3px 0 var(--blue);
+}
+
+.skill-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.skill-name {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.skill-keywords {
+    display: block;
+    color: var(--muted);
+    font-size: 21px;
+    margin-top: 6px;
+}
+
+.stage-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.stage-segment {
+    height: 5px;
+    background: var(--border);
+    border-radius: 4px;
+}
+
+.stage-segment.learning.active {
+    background: var(--gold);
+}
+
+.stage-segment.practice.active {
+    background: var(--blue);
+}
+
+.stage-segment.applied.active {
+    background: var(--green);
+}
+
+
+
+/* ========================================
+   08. 자격증 및 교육
+======================================== */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.achievement-panel {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.achievement-panel > h3 {
+    font-size: 27px;
+    margin: 5px 0 18px;
+}
+
+.certificate-card {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.certificate-card:last-child {
+    border-bottom: none;
+}
+
+.certificate-card h4 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.certificate-card p {
+    font-size: 21px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.badge-green {
+    color: var(--green);
+    background: var(--green-soft);
+}
+
+.badge-blue {
+    color: var(--blue);
+    background: var(--blue-soft);
+}
+
+.badge-gold {
+    color: var(--gold);
+    background: var(--gold-soft);
+}
+
+.course-card {
+    padding: 15px;
+    margin-bottom: 12px;
+    background: var(--blue-soft);
+    border-left: 3px solid var(--blue);
+    border-radius: 7px;
+}
+
+.course-card:last-child {
+    margin-bottom: 0;
+}
+
+.course-card h4 {
+    font-size: 24px;
+    margin: 8px 0 5px;
+}
+
+.course-card p {
+    font-size: 22px;
+}
+
+.course-card .course-date {
+    font-size: 20px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   09. 미래 타임라인
+======================================== */
+
+.timeline {
+    margin: 25px 0 0 8px;
+}
+
+.timeline-item {
+    position: relative;
+    border-left: 2px solid var(--line);
+    padding: 0 0 30px 25px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    background: var(--blue);
+    border-radius: 50%;
+}
+
+.timeline-item.current::before {
+    background: var(--green);
+}
+
+.timeline-item:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0;
+}
+
+.timeline-date {
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.timeline-item h3 {
+    margin: 5px 0;
+}
+
+.timeline-item p {
+    font-size: 23px;
+}
+
+/* ========================================
+   10. 공개 정보 및 푸터
+======================================== */
+
+.purpose-box {
+    padding: 22px;
+    background: var(--surface);
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.purpose-box h3 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.purpose-box p {
+    font-size: 24px;
+}
+
+.privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.privacy-card {
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.privacy-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.privacy-card ul {
+    padding-left: 18px;
+    font-size: 23px;
+}
+
+footer {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 0;
+    font-size: 21px;
+}
+
+footer strong {
+    font-size: 25px;
+}
+
+.mobile-header {
+    display: none;
+}
+
+/* ========================================
+   11. 모바일 반응형
+======================================== */
+
+@media (max-width: 768px) {
+
+    .mobile-header {
+        display: flex;
+        position: sticky;
+        top: 0;
+        height: 60px;
+        padding: 0 20px;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--sidebar);
+        border-bottom: 1px solid var(--border);
+        z-index: 110;
+    }
+
+    #menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        border: none;
+        background: transparent;
+        font-size: 32px;
+    }
+
+    .sidebar {
+        display: none;
+        top: 60px;
+        height: calc(100dvh - 60px);
+        width: 210px;
+    }
+
+    .sidebar.open {
+        display: flex;
+    }
+
+    .sidebar > .logo,
+    .logo-description {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 20px;
+    }
+
+    .section {
+        padding: 35px 0;
+        scroll-margin-top: 75px;
+    }
+
+    .section > h2 {
+        font-size: 32px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .profile-layout {
+        gap: 17px;
+    }
+
+    .photo-frame {
+        width: 100px;
+        height: 130px;
+    }
+
+    .profile-info h1 {
+        font-size: 36px;
+    }
+
+    .slogan {
+        font-size: 26px;
+    }
+
+    .metrics-grid {
+        gap: 6px;
+    }
+
+    .metric-card {
+        padding: 15px 5px;
+    }
+
+    .metric-card .metric-value {
+        font-size: 27px;
+    }
+
+    .metric-card p {
+        font-size: 20px;
+    }
+
+    .metric-card small {
+        font-size: 19px;
+    }
+
+    .story-grid,
+    .technical-grid,
+    .achievement-grid,
+    .interest-grid,
+    .privacy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .main-content {
+        padding: 0 14px;
+    }
+
+    .hero {
+        padding: 15px;
+    }
+
+    .photo-frame {
+        width: 80px;
+        height: 110px;
+    }
+
+    .profile-layout {
+        gap: 12px;
+    }
+
+    .job-title {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+/* V5 라이트 모드 색상 정리 */
+
+
+/* 큰 면적의 파랑·초록·골드 배경 제거 */
+body:not(.dark) :is(
+    .metric-card,
+    .interest-card,
+    .technical-group,
+    .privacy-card
+) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+/* 교육과정 내부 카드는 중립색으로 */
+body:not(.dark) .course-card {
+    background: var(--background);
+}
+
+/* 사이드바의 SJ 네모를 덜 강조 */
+body:not(.dark) .profile-icon {
+    background: transparent;
+    border: 1px solid #B8C5D2;
+    color: var(--text);
+}
+
+/* 경험과 가치 영역도 네이비 계열로 통일 */
+body:not(.dark) .value-card {
+    border-top-color: var(--blue);
+}
+
+body:not(.dark) :is(.value-card > span, .card-number) {
+    color: var(--blue);
+}
+
+body:not(.dark) :is(
+    .experience-card.selected,
+    .experience-card:hover
+) {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+}
+
+body:not(.dark) .experience-card.selected::before {
+    background: var(--blue);
+}
+
+/* CONNECTED. — 차분한 다크 모드 */
+
+
+/* 큰 카드는 모두 같은 차콜 계열로 */
+body.dark :is(
+    .metric-card,
+    .interest-card,
+    .technical-group,
+    .privacy-card
+) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+/* 카드 안의 카드는 색보다 명도 차이로 구분 */
+body.dark :is(.skill-row, .course-card) {
+    background: var(--background);
+}
+
+.skill-row.selected {
+    box-shadow: inset 4px 0 var(--blue);
+}
+
+/* 경험 영역의 초록 강조를 블루그레이로 통일 */
+body.dark :is(
+    .experience-card.selected,
+    .experience-card:hover
+) {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+}
+
+body.dark .experience-card.selected::before {
+    background: var(--blue);
+}
+
+body.dark .value-card {
+    border-top-color: var(--blue);
+}
+
+body.dark :is(.card-number, .value-card > span) {
+    color: var(--blue);
+}
+
+body.dark .profile-icon {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+/* CONNECTED. — 통합 테마 */
+
+
+/* 큰 면적에는 강조색을 사용하지 않음 */
+body :is(
+    .metric-card,
+    .interest-card,
+    .technical-group,
+    .privacy-card
+) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+body :is(.skill-row, .course-card) {
+    background: var(--inset);
+}
+
+body .profile-icon {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+/* 선택·현재 위치에만 인디고 강조 */
+body :is(
+    .experience-card.selected,
+    .experience-card:hover,
+    .skill-row.selected
+) {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+}
+
+body .experience-card.selected::before,
+body .timeline-item.current::before {
+    background: var(--blue);
+}
+
+body .value-card {
+    border-top-color: var(--border);
+}
+
+body :is(.logo span, .card-number, .value-card > span) {
+    color: var(--blue);
+}
+
+/* 기술 단계 막대도 한 색으로 통일 */
+body .skill-legend .dot {
+    background: var(--blue);
+}
+
+/* ========================================
+   My Future — 연결선 일회성 애니메이션
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .timeline.is-visible .timeline-item:not(:last-child) {
+        border-left-color: transparent;
+    }
+
+    .timeline.is-visible .timeline-item:not(:last-child)::after {
+        content: "";
+        position: absolute;
+
+        top: 5px;
+        bottom: -5px;
+        left: -2px;
+
+        width: 2px;
+        background: var(--line);
+
+        transform-origin: top;
+        animation: future-connect 0.4s ease-out both;
+    }
+
+    .timeline.is-visible .timeline-item:nth-child(2)::after {
+        animation-delay: 0.3s;
+    }
+
+    .timeline.is-visible .timeline-item:nth-child(3)::after {
+        animation-delay: 0.6s;
+    }
+
+    .timeline-item::before {
+        z-index: 1;
+    }
+
+    @keyframes future-connect {
+        from {
+            transform: scaleY(0);
+        }
+
+        to {
+            transform: scaleY(1);
+        }
+    }
+}
+
+body .skill-legend .dot.learning {
+    background-color: var(--gold);
+}
+
+body .skill-legend .dot.practice {
+    background-color: var(--blue);
+}
+
+body .skill-legend .dot.applied {
+    background-color: var(--green);
+}
+
+/* CONNECTED. — 가독성 조정 */
+
+/* 기본 본문 */
+body {
+    font-size: 26px;
+    line-height: 1.7;
+}
+
+/* 섹션 제목과 설명 */
+.section > h2 {
+    font-size: 38px;
+}
+
+.section-description,
+.intro-block p {
+    font-size: 26px;
+    line-height: 1.75;
+}
+
+.subheading {
+    font-size: 30px;
+}
+
+/* 작은 소제목과 안내 */
+.section-label,
+.category-label,
+.detail-label,
+.eyebrow {
+    font-size: 23px;
+    letter-spacing: 0.08em;
+}
+
+.guide-text,
+.note {
+    font-size: 24px;
+}
+
+/* 경험 및 기술 상세 내용 */
+.experience-card strong {
+    font-size: 27px;
+}
+
+.detail-panel h3 {
+    font-size: 32px;
+}
+
+.detail-group h4 {
+    font-size: 26px;
+}
+
+.detail-panel p,
+.value-card p,
+.interest-card p,
+.course-card p,
+.timeline-item p,
+.privacy-card ul {
+    font-size: 26px;
+    line-height: 1.75;
+}
+
+/* 카드의 보조 정보 */
+.experience-card small,
+.skill-legend span,
+.certificate-card p,
+.course-card .course-date,
+.metric-card small {
+    font-size: 24px;
+}
+
+.badge,
+.card-number {
+    font-size: 22px;
+}
+
+.value-card h4,
+.value-card strong,
+.certificate-card h4,
+.course-card h4,
+.privacy-card h3 {
+    font-size: 26px;
+}
+
+.timeline-item h3 {
+    font-size: 29px;
+}
+
+.timeline-date {
+    font-size: 24px;
+}
+
+/* 사이드바 */
+.nav-link {
+    font-size: 26px;
+    padding: 12px 8px;
+}
+
+.nav-link span {
+    font-size: 23px;
+}
+
+.nav-title,
+.sidebar-profile p,
+#theme-toggle,
+.status {
+    font-size: 23px;
+}
+
+
+/* 모바일에서는 제목만 살짝 축소 */
+@media (max-width: 768px) {
+    .section > h2 {
+        font-size: 35px;
+    }
+
+    .detail-panel h3 {
+        font-size: 30px;
+    }
+}
+
+/* ========================================
+   CONNECTED. 첫 화면 웹 실습 결과물
+======================================== */
+
+.profile-layout {
+    align-items: flex-start;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-practice {
+    margin-top: 18px;
+}
+
+.practice-heading {
+    font-size: 25px;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.practice-guide {
+    font-size: 21px;
+    color: var(--muted);
+    margin-bottom: 9px;
+}
+
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.practice-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+
+    min-width: 0;
+    padding: 9px 10px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.practice-card strong {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--text);
+}
+
+.practice-card strong span {
+    color: var(--blue);
+}
+
+.practice-card small {
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.practice-card:hover,
+.practice-card:focus-visible {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+}
+
+.hero-practice + .slogan {
+    margin-top: 18px;
+}
+
+/* 좁은 화면에서는 사진과 이름 다음에 카드가 나오도록 배치 */
+@media (max-width: 600px) {
+    .profile-layout {
+        display: block;
+    }
+
+    .photo-frame {
+        float: left;
+        margin: 0 16px 12px 0;
+    }
+
+    .hero-practice {
+        clear: both;
+        padding-top: 4px;
+    }
+
+    .practice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .practice-card {
+        transition: none;
+    }
+}
+
+/* 다크모드 구분선 가독성 개선 */
+
+
+.course-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 14px;
+    padding: 9px 14px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.course-link:hover,
+.course-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.personality-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+    .personality-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.tag-list span {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    line-height: 1.4;
+}
+/* Enlarged text: narrow-screen layout */
+@media (max-width: 600px) {
+    .metrics-grid { grid-template-columns: 1fr; }
+    .practice-grid { grid-template-columns: 1fr; }
+    .profile-info { overflow-wrap: anywhere; }
+}
+
+
+.footer-contact { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-size:21px; color:var(--muted); }
+.footer-copy { border:0; background:none; color:var(--blue); font-size:inherit; text-decoration:underline; text-underline-offset:3px; }
+.copy-status { font-size:19px; }
+
+/* 기술 영역: 인프라와 개발을 각각 독립된 줄로 배치 */
+.skills-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 각 줄의 왼쪽은 기술 목록, 오른쪽은 상세 내용 */
+.skill-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 16px;
+}
+
+.skill-section > .technical-group,
+.skill-section > .skill-detail {
+    min-width: 0;
+}
+
+/* 모바일에서는 각 목록 바로 아래에 상세 내용 표시 */
+@media (max-width: 768px) {
+    .skill-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 자격증 제목과 목록 사이 간격 */
+.achievement-panel:has(.certificate-card) > h3 {
+    margin-bottom: 60px;
+}
+
+/* 각 자격증 사이 간격 확대 */
+.certificate-card {
+    padding-block: 24px;
+}

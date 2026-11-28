@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>다크소울 게임</title>
+    <style>
+        :root { color-scheme: dark; --gold:#d6b477; --muted:#b7afa4; }
+        * { box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { margin:0; min-height:100vh; font-family:Georgia,"Malgun Gothic",serif; color:#f3eee7; background:radial-gradient(ellipse at 50% 15%,#3b322c 0%,#17191c 42%,#08090b 90%); }
+        body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.16; background:repeating-linear-gradient(0deg,transparent 0 3px,#a18b70 4px 4.5px); }
+        .wrap { width:min(1100px,92%); margin:auto; position:relative; }
+        header { border-bottom:1px solid #8e765244; background:#08090bc9; }
+        .nav { min-height:75px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+        .brand { color:var(--gold); font-size:20px; font-weight:bold; letter-spacing:3px; text-decoration:none; }
+        .nav a.link { color:#d4c8b6; text-decoration:none; font-size:13px; letter-spacing:2px; }
+        .hero { padding:88px 0 65px; text-align:center; }
+        .eyebrow { color:var(--gold); font-size:12px; letter-spacing:6px; }
+        h1 { margin:20px 0; font-size:clamp(43px,8vw,92px); letter-spacing:5px; text-shadow:0 5px 25px #000; }
+        .rule { width:110px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:24px auto; }
+        .lead { color:var(--muted); line-height:1.9; font-size:15px; }
+        .cta { display:inline-block; margin-top:25px; padding:15px 33px; color:var(--gold); border:1px solid #a88b5a; text-decoration:none; letter-spacing:2px; background:#151312; transition:.2s; }
+        .cta:hover { background:#3b2e1e; transform:translateY(-2px); }
+        .panel { border:1px solid #85704e66; background:linear-gradient(135deg,#252320e8,#111315ee); box-shadow:0 20px 60px #0008; padding:clamp(20px,4vw,42px); margin-bottom:70px; }
+        .panel h2 { color:var(--gold); font-size:23px; letter-spacing:3px; margin:0 0 25px; }
+        .grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:35px; align-items:center; }
+        .art { width:100%; max-height:500px; object-fit:cover; display:block; border:1px solid #786347; filter:contrast(1.08) saturate(.72); }
+        .image-box { background:#0c0d0e; min-height:220px; display:grid; place-items:center; }
+        .caption { color:#8f8678; font-size:12px; margin-top:12px; }
+        .info { color:#d6c9b9; line-height:1.9; }
+        .info h3 { font-size:28px; color:#eee5d8; margin:0 0 12px; }
+        .info p { color:var(--muted); }
+        ul { list-style:none; padding:0; margin:22px 0 0; }
+        li { padding:13px 15px; margin-bottom:10px; border-left:2px solid var(--gold); background:#ffffff08; overflow-wrap:anywhere; }
+        li::before { content:"✦"; color:var(--gold); margin-right:12px; }
+        footer { border-top:1px solid #85704e44; color:#8d8172; text-align:center; padding:28px 12px; font-size:12px; letter-spacing:2px; }
+        @media(max-width:720px) { .grid {grid-template-columns:1fr;} .hero{padding:65px 0 45px;} .nav{min-height:65px;} .brand{font-size:16px;} }
+    </style>
+</head>
+<body>
+    {% include "_practice_nav.html" %}
+<header>
+        <nav class="wrap nav">
+            <a class="brand" href="#top">DARK SOULS</a>
+            <a class="link" href="#game">게임 소개 ↓</a>
+        </nav>
+    </header>
+    <main class="wrap" id="top">
+        <section class="hero">
+            <div class="eyebrow">PREPARE TO DIE</div>
+            <h1>다크소울 게임</h1>
+            <div class="rule"></div>
+            <p class="lead">꺼져가는 불꽃, 끝나지 않는 여정.<br>어둠 속에서 당신의 운명을 마주하세요.</p>
+            <a class="cta" href="#game">여정 시작하기 →</a>
+        </section>
+        <section class="panel" id="game">
+            <h2>✦ GAME ARCHIVE</h2>
+            <div class="grid">
+                <div>
+                    <div class="image-box"><img class="art" src="/static/images/다크.jpg" alt="다크"></div>
+                    <p class="caption">※ 기존 Flask 이미지 경로를 그대로 사용합니다.</p>
+                </div>
+                <div class="info">
+                    <h3>어둠의 기록</h3>
+                    <p>시련을 넘어, 잊힌 세계의 이야기를 발견하세요.</p>
+                    <ul>
+                        {% for i in items %}<li>{{ i }}</li>{% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>ASHEN ONE · THE JOURNEY CONTINUES</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>성심당 | 갓 구운 행복</title>
+  <style>
+    :root { --cream:#fff9ed; --brown:#55301e; --orange:#c76c2b; --gold:#f4c67d; }
+    * {box-sizing:border-box}
+    body {margin:0; font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; color:var(--brown); background:var(--cream)}
+    header {display:flex; justify-content:space-between; align-items:center; padding:20px max(6%,calc((100% - 1100px)/2)); background:#fffdf8; border-bottom:1px solid #f1e2cc}
+    .brand {font-size:25px; font-weight:900; letter-spacing:-1px; color:#8c411d}
+    .brand span {color:var(--orange)}
+    nav {display:flex; gap:22px; font-size:14px; font-weight:700}
+    nav a {color:inherit; text-decoration:none}
+    nav a:hover {color:var(--orange)}
+    .hero {padding:74px 24px 90px; text-align:center; background:radial-gradient(circle at 80% 15%,#ffe3b5 0,transparent 32%),linear-gradient(135deg,#fff6e7,#f9e2bd); position:relative; overflow:hidden}
+    .eyebrow {display:inline-block; padding:9px 18px; background:#fff9ed; border:1px solid #efc99a; border-radius:40px; color:#a65b2b; font-size:13px; font-weight:800; letter-spacing:1px}
+    h1 {font-size:clamp(40px,7vw,76px); line-height:1.2; margin:22px 0 14px; letter-spacing:-3px}
+    h1 em {font-style:normal; color:var(--orange)}
+    .hero p {line-height:1.9; font-size:17px; color:#77513b; margin:0 0 28px}
+    .pill {display:inline-block; padding:13px 25px; border-radius:50px; color:white; background:#a94d22; text-decoration:none; font-weight:800; box-shadow:0 8px 20px #a94d2238}
+    main {max-width:1050px; margin:-42px auto 70px; padding:0 22px; position:relative}
+    .feature {background:#fff; border-radius:26px; padding:25px; box-shadow:0 15px 45px #79502b1a; display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:center}
+    .photo {min-height:330px; background:#f5dfbf; border-radius:18px; overflow:hidden; display:flex; align-items:center; justify-content:center}
+    .photo img {display:block; width:100%; height:350px; object-fit:cover}
+    .feature-text {padding:16px 16px 16px 0}
+    .tag {color:#b76731; font-size:13px; font-weight:900; letter-spacing:2px}
+    h2 {font-size:clamp(27px,4vw,40px); letter-spacing:-1.5px; margin:12px 0}
+    .desc {font-size:15px; color:#80614e; line-height:1.9}
+    .chips {display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+    .chips span {background:#fff1da; color:#8e4d22; padding:9px 13px; border-radius:30px; font-size:13px; font-weight:700}
+    .section-title {text-align:center; margin:64px 0 24px}
+    .section-title small {color:#b76731; font-weight:900; letter-spacing:2px}
+    .section-title h2 {margin:9px 0}
+    .menu-list {list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+    .menu-list li {background:#fff; border:1px solid #f2e1c9; border-radius:18px; padding:24px 22px; box-shadow:0 5px 18px #79502b0b; font-weight:700; overflow-wrap:anywhere}
+    .menu-list li::before {content:'🥐'; display:block; font-size:28px; margin-bottom:12px}
+    .note {text-align:center; color:#947764; font-size:13px; margin-top:24px}
+    footer {background:#4e2e20; color:#f9e8d3; text-align:center; padding:30px 20px; font-size:13px}
+    @media(max-width:680px){header{padding:18px 22px}nav{gap:12px;font-size:12px}.hero{padding:60px 20px 85px}.feature{grid-template-columns:1fr;padding:16px;gap:12px}.photo,.photo img{height:260px;min-height:0}.feature-text{padding:14px}.menu-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  {% include "_practice_nav.html" %}
+<header>
+    <div class="brand">성심<span>당</span> 🥖</div>
+    <nav><a href="#intro">소개</a><a href="#menu">메뉴</a></nav>
+  </header>
+  <section class="hero" id="intro">
+    <span class="eyebrow">FRESHLY BAKED · BAKERY</span>
+    <h1>갓 구운 빵의<br><em>따뜻한 행복</em></h1>
+    <p>고소한 버터 향과 바삭한 한 입.<br>오늘도 맛있는 순간을 만나보세요.</p>
+    <a class="pill" href="#menu">맛있는 메뉴 구경하기 ↓</a>
+  </section>
+  <main>
+    <section class="feature" aria-label="성심당 소개">
+      <div class="photo"><img src="/static/images/성심당.jpg" alt="성심당"></div>
+      <div class="feature-text">
+        <span class="tag">OUR BAKERY</span>
+        <h2>한 입 가득,<br>기분 좋은 달콤함</h2>
+        <p class="desc">노릇노릇하게 구워진 빵과 포근한 베이커리의 분위기를 담았어요. 보기만 해도 배가 고파지는 맛있는 시간을 즐겨보세요.</p>
+        <div class="chips"><span>🥖 고소한 빵</span><span>🧈 진한 풍미</span><span>☕ 달콤한 휴식</span></div>
+      </div>
+    </section>
+    <section id="menu">
+      <div class="section-title"><small>DELICIOUS PICKS</small><h2>오늘의 맛있는 메뉴 🍞</h2></div>
+      <ul class="menu-list">
+        {% for i in items %}<li>{{ i }}</li>{% endfor %}
+      </ul>
+      <p class="note">따뜻하고 맛있는 하루를 보내세요 ♡</p>
+    </section>
+  </main>
+  <footer>성심당 · 갓 구운 행복을 전하는 베이커리</footer>
+</body>
+</html>

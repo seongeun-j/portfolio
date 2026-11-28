@@ -1,0 +1,355 @@
+
+
+<!-- 모든 웹사이트는 index.html 부터 시작 -->
+<!-- 구조는 사람이, 꾸미는 건 Ai가 -->
+<!-- 꾸미는 것은 직접 그리거나 도형을 사용하기 (파워포인트 사용)-->
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daegle | 검색 홈</title>
+
+    <style>
+        /* 색상 팔레트 */
+        :root {
+            --navy: #0B1F3B;
+            --cream: #F4EFE6;
+            --gold: #B08D57;
+            --charcoal: #2F2F2F;
+            --gray: #8A8F98;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* 전체 페이지 */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: var(--cream);
+            color: var(--navy);
+            font-family: Arial, 'Malgun Gothic', sans-serif;
+        }
+
+        /* 오른쪽 상단 네비게이션 */
+        .top-nav {
+            position: absolute;
+            top: 80px;
+            right: 4%;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .nav-button {
+            border: 1px solid var(--gold);
+            background-color: var(--navy);
+            color: var(--cream);
+            padding: 17px 24px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        /* 메인 영역 */
+        main {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 120px 20px 80px;
+        }
+
+        /* Daegle 로고 */
+        .logo {
+            margin: 0 0 5px;
+            font-size: clamp(64px, 10vw, 110px);
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: var(--cream);
+
+            -webkit-text-stroke: 1px var(--gold);
+
+            /* 네온 효과 */
+            text-shadow:
+                0 0 6px var(--gold),
+                0 0 18px var(--gold),
+                0 0 35px rgba(176, 141, 87, 0.7);
+
+            animation: neon 2.5s ease-in-out infinite alternate;
+        }
+
+        /* 네온 애니메이션 */
+        @keyframes neon {
+            from {
+                text-shadow:
+                    0 0 5px var(--gold),
+                    0 0 15px rgba(176, 141, 87, 0.6);
+            }
+
+            to {
+                text-shadow:
+                    0 0 9px var(--gold),
+                    0 0 25px var(--gold),
+                    0 0 45px rgba(176, 141, 87, 0.8);
+            }
+        }
+
+        /* 검색창 */
+        .search {
+            width: min(760px, 100%);
+            display: flex;
+            align-items: center;
+
+            background-color: white;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+
+            box-shadow: 0 8px 22px rgba(11, 31, 59, 0.12);
+
+            padding: 8px 18px;
+            gap: 14px;
+        }
+
+        /* 돋보기 아이콘 */
+        .search svg {
+            width: 28px;
+            height: 28px;
+            color: var(--navy);
+            flex-shrink: 0;
+        }
+
+        /* 검색 입력상자 */
+        .search input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 0;
+
+            font-size: 20px;
+            border: none;
+            outline: none;
+
+            background: transparent;
+            color: var(--charcoal);
+        }
+
+        .search input::placeholder {
+            color: var(--gray);
+        }
+
+        /* 하단 버튼 영역 */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            width: min(760px, 100%);
+        }
+
+        /* 하단 버튼 */
+        .action-button {
+            flex: 1;
+            min-width: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+
+            padding: 21px 14px;
+
+            background-color: var(--navy);
+            color: var(--cream);
+
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+
+            font-size: 20px;
+
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        /* 마우스를 올렸을 때 */
+        .action-button:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 7px 20px rgba(176, 141, 87, 0.35);
+        }
+
+        /* 버튼 아이콘 */
+        .action-button svg {
+            width: 26px;
+            height: 26px;
+
+            color: var(--gold);
+
+            filter: drop-shadow(0 0 5px var(--gold));
+
+            animation: sparkle 1.8s ease-in-out infinite alternate;
+        }
+
+        .action-button:nth-child(2) svg {
+            animation-delay: 0.7s;
+        }
+
+        /* 반짝이는 애니메이션 */
+        @keyframes sparkle {
+            from {
+                opacity: 0.55;
+                transform: scale(0.85) rotate(-10deg);
+
+                filter: drop-shadow(0 0 2px var(--gold));
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.18) rotate(10deg);
+
+                filter: drop-shadow(0 0 12px var(--gold));
+            }
+        }
+
+        /* 반응형 웹 */
+        @media screen and (max-width: 600px) {
+
+            .top-nav {
+                top: 18px;
+                right: 18px;
+            }
+
+            .nav-button {
+                font-size: 14px;
+                padding: 12px 14px;
+            }
+
+            main {
+                gap: 24px;
+            }
+
+            .actions {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .action-button {
+                width: 100%;
+                font-size: 18px;
+            }
+
+            .search input {
+                font-size: 17px;
+            }
+        }
+
+        /* 애니메이션 최소화 설정 */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    {% include "_practice_nav.html" %}
+    
+    <p style="text-align:center;font-size:12px">검색 화면 디자인 실습 · 검색 서비스는 연결되지 않았습니다.</p>
+
+    <!-- 오른쪽 상단 네비게이션 -->
+    <nav class="top-nav">
+        <button class="nav-button" type="button">
+            매일 이미지 더보기
+        </button>
+    </nav>
+
+    <!-- 메인 화면 -->
+    <main>
+
+        <!-- Daegle 로고 -->
+        <h1 class="logo">Daegle</h1>
+
+        <!-- 검색창 -->
+        <div class="search">
+
+            <!-- 돋보기 아이콘 -->
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true">
+
+                <circle cx="10.8" cy="10.8" r="7.2"/>
+
+                <path d="m16 16 5 5"/>
+
+            </svg>
+
+            <!-- 입력상자 -->
+            <input
+                type="search"
+                aria-label="검색어 입력"
+                placeholder="검색어를 입력하세요">
+
+        </div>
+
+        <!-- 하단 버튼 2개 -->
+        <div class="actions">
+
+            <!-- 오늘 하루는? -->
+            <button class="action-button" type="button">
+
+                <!-- 별 아이콘 -->
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true">
+
+                    <path d="m12 1.5 2.5 7 7 2.5-7 2.5-2.5 7-2.5-7L2 11l7.5-2.5L12 1.5Z"/>
+
+                </svg>
+
+                오늘 하루는?
+
+            </button>
+
+            <!-- 테스트 페이지 -->
+            <button class="action-button" type="button">
+
+                <!-- 반짝이는 아이콘 -->
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="M12 2 14 9l7 3-7 3-2 7-2-7-7-3 7-3 2-7Z"/>
+
+                    <path d="M19 2v4M17 4h4"/>
+
+                </svg>
+
+                테스트 페이지
+
+            </button>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
