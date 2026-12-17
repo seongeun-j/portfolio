@@ -4,547 +4,362 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-          content="서로 다른 경험, 하나의 방향. 예비 인프라 엔지니어 정성은의 자기소개 웹사이트">
+          content="네트워크·인프라 엔지니어를 준비하는 정성은의 포트폴리오. 프로젝트, 강점, 경력과 기술을 소개합니다.">
+    <title>정성은 | SEONGEUN J. — Infrastructure &amp; Network</title>
 
-    <title>정성은 | </title>
-
+    <link rel="preload" href="/static/fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/static/style.css">
     <script src="/static/script.js" defer></script>
 </head>
 
 <body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-    <header class="mobile-header">
-        <a href="#about" class="logo">정성은</a>
-        <button id="menu-toggle" aria-label="목차 열기"
-                aria-controls="sidebar" aria-expanded="false">☰</button>
-    </header>
+<!-- 상단 메뉴 -->
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="#top" class="logo">SEONGEUN J.</a>
 
-    <!-- 사이드바 -->
-    <aside class="sidebar" id="sidebar">
+        <button type="button" id="menu-toggle" class="menu-toggle"
+                aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false">☰</button>
 
-        <div class="sidebar-profile">
-            <h3>정성은</h3>
-            <p>Network & Infrastructure</p>
-        </div>
-
-        <nav>
-            <p class="nav-title">CONTENTS</p>
-
-            <a href="#about" class="nav-link active">
-                <span>01</span> About Me
-            </a>
-
-            <a href="#story" class="nav-link">
-                <span>02</span> My Story
-            </a>
-
-            <a href="#skills" class="nav-link">
-                <span>03</span> Technical Skills
-            </a>
-
-            <a href="#future" class="nav-link">
-                <span>04</span> My Future
-            </a>
-
-            <a href="#privacy" class="nav-link">
-                <span>05</span> Privacy
-            </a>
+        <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+            <a href="#portfolio" class="nav-link">Portfolio</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#strengths" class="nav-link">Strengths</a>
+            <a href="#career" class="nav-link">Career</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <button type="button" id="theme-toggle" class="theme-toggle"
+                    aria-pressed="false" aria-label="다크 모드 켜기">☾</button>
         </nav>
-
-        <div class="sidebar-bottom">
-            <button id="theme-toggle" aria-pressed="false">
-                ☾ Dark Mode
-            </button>
-
-            <p class="status">
-                <span></span> Still growing
-            </p>
-        </div>
-
-    </aside>
-
-    <main class="main-content">
-
-        <!-- 01. 자기소개 -->
-        <section id="about" class="section">
-
-            <p class="section-label">01 / ABOUT ME</p>
-
-            <div class="hero">
-
-                <div class="profile-layout">
-
-    <!-- 왼쪽: 프로필 사진 -->
-    <div class="photo-frame">
-        <span class="photo-placeholder">PROFILE<br>PHOTO</span>
-
-        <img src="/static/images/profile.jpg"
-             id="profile-photo"
-             alt="정성은 프로필 사진"
-             hidden>
     </div>
+</header>
 
-    <!-- 오른쪽: 자기소개 + 바로 클릭할 수 있는 실습 결과물 -->
-    <div class="profile-info">
+<main id="main">
 
-        <p class="eyebrow">ASPIRING ENGINEER</p>
-        <h1>정성은</h1>
-        <p class="english-name">Seongeun Jeong</p>
-        <p class="job-title">Network &amp; Infrastructure</p>
-
-
-        <div class="hero-practice" id="practice">
-            <h3 class="practice-heading">웹 실습 결과물</h3>
-            <p class="practice-guide">카드를 클릭하면 실습 페이지가 열립니다.</p>
-
-                <div class="practice-grid">
-
-                    <a class="practice-card" href="/practice/shinchan">
-                        <strong>짱구의 놀이터 <span aria-hidden="true">↗</span></strong>
-                        <small>JavaScript · 미니게임</small>
-                    </a>
-
-                    <a class="practice-card" href="/practice/form">
-                        <strong>Form 실습 <span aria-hidden="true">↗</span></strong>
-                        <small>Flask · 입력과 결과</small>
-                    </a>
-
-                    <a class="practice-card" href="/practice/cafe">
-                        <strong>커피수혈 카페 <span aria-hidden="true">↗</span></strong>
-                        <small>HTML · CSS · 메뉴판</small>
-                    </a>
-
-                    <a class="practice-card" href="/practice/souls">
-                        <strong>다크소울 <span aria-hidden="true">↗</span></strong>
-                        <small>HTML · CSS · 게임 소개</small>
-                    </a>
-
-                    <a class="practice-card" href="/practice/bakery">
-                        <strong>성심당 <span aria-hidden="true">↗</span></strong>
-                        <small>HTML · CSS · 베이커리</small>
-                    </a>
-
-                    <a class="practice-card" href="/practice/daegle">
-                        <strong>Daegle <span aria-hidden="true">↗</span></strong>
-                        <small>검색 화면 UI</small>
-                    </a>
-
+    <!-- 01 INTRO: 소개 -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-inner">
+            <div class="hero-text">
+                <p class="kicker">INFRASTRUCTURE &amp; NETWORK</p>
+                <h1 id="hero-title">정성은 <span>SEONGEUN J.</span></h1>
+                <p class="hero-lead">네트워크·인프라 엔지니어를 준비하고 있습니다.</p>
+                <p class="hero-desc">
+                    네트워크와 시스템 인프라를 중심으로 개발, 데이터 분석, 자동화 등 다양한 IT 기술을 배우고 있습니다.
+                    직접 구현하고 검증하며 쌓아 온 경험과 결과물을 기록합니다.
+                </p>
+                <p class="hero-purpose">
+                    이 페이지는 IT 기업 채용 담당자와 기술 실무진에게 저의 학습 과정, 업무 태도, 실제 구현 경험을 전달하기 위해 만들었습니다.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-light" href="#portfolio">프로젝트 보기 →</a>
+                    <a class="btn btn-ghost" href="{{ links.notion_network }}" target="_blank" rel="noopener noreferrer">Notion ↗</a>
+                    <a class="btn btn-ghost" href="{{ links.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
             </div>
 
-
+            <div class="hero-side">
+                <svg class="hero-mark" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="34"/>
+                    <line x1="4" y1="100" x2="196" y2="100"/><line x1="100" y1="4" x2="100" y2="196"/>
+                    <line x1="32" y1="32" x2="168" y2="168"/><line x1="168" y1="32" x2="32" y2="168"/>
+                </svg>
+                <div class="hero-stats-box">
+                    <p class="hero-motto">Learning · Building · Connecting</p>
+                    <dl class="hero-stats">
+                        <div><dt>운영 경험</dt><dd>4년 10개월</dd></div>
+                        <div><dt>IT 자격증</dt><dd>3개 취득</dd></div>
+                        <div><dt>SKT ALEPH</dt><dd>진행 중</dd></div>
+                        <div><dt>희망 분야</dt><dd>Network &amp; Infra</dd></div>
+                    </dl>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
 
-                <div class="intro-block">
-                    <h3>경험을 연결하고, 가능성을 확장합니다.</h3>
-
-                    <p>
-                        유아교육과 카페 근무라는 서로 다른 경험을 통해
-                        책임감과 소통의 중요성을 배웠습니다.
-                        현재는 네트워크와 시스템, 데이터 및 보안 기술을
-                        학습하며 인프라 엔지니어로 성장하고 있습니다.
-                    </p>
+    <!-- 02 PORTFOLIO: 활동 · 근거 -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">01 — PORTFOLIO</p>
+                    <h2 id="portfolio-title">Selected Projects.</h2>
                 </div>
-
+                <button type="button" class="text-btn" id="archive-toggle"
+                        aria-expanded="false" aria-controls="archive">전체 프로젝트 보기 →</button>
             </div>
 
-            <div class="metrics-grid">
-
-                <div class="metric-card blue-card">
-                    <p class="metric-value">4년 10개월</p>
-                    <p>카페 근무 경험</p>
-                    <small>2022 — 2026</small>
-                </div>
-
-                <div class="metric-card green-card">
-                    <p class="metric-value">500h</p>
-                    <p>SKT 연계 교육과정</p>
-                    <small>전체 과정 시간 · 참여 중</small>
-                </div>
-
-                <div class="metric-card gold-card">
-                    <p class="metric-value">02</p>
-                    <p>참여 교육과정</p>
-                    <small>IT · Data · Security</small>
-                </div>
-
-            </div>
-
-            <div class="tag-list">
-                        <span>책임감</span>
-                        <span>꾸준함</span>
-                        <span>차분함</span>
-                        <span>소통</span>
-                        <span>협업</span>
-                        <span>문제 해결</span>
-                        <span>적응력</span>
-                        <span>우선순위 설정</span>
-                        <span>자기주도 학습</span>
-                        <span>도전 정신</span>
-            </div>
-
-        </section>
-
-        <!-- 02. 경험 -->
-        <section id="story" class="section">
-
-            <p class="section-label">02 / MY STORY</p>
-            <h2>나를 이루는 연결</h2>
-
-            <p class="section-description">
-                서로 다른 경험들이 지금의 저를 만들어 왔습니다.
-            </p>
-
-            <p class="guide-text">
-                경험 카드를 선택하면 자세한 내용을 확인할 수 있습니다.
-            </p>
-
-            <div class="story-grid">
-
-                <div class="experience-list">
-
-                    <button class="experience-card selected"
-                            data-experience="education"
-                            aria-pressed="true">
-                        <span class="card-number">01</span>
-                        <strong>대학교 졸업과제</strong>
-                        <small>소통과 협업</small>
-                    </button>
-
-                    <button class="experience-card"
-                            data-experience="cafe"
-                            aria-pressed="false">
-                        <span class="card-number">02</span>
-                        <strong>카페 근무</strong>
-                        <small>책임과 협업</small>
-                    </button>
-
-                    <button class="experience-card"
-                            data-experience="transition"
-                            aria-pressed="false">
-                        <span class="card-number">03</span>
-                        <strong>진로 전환</strong>
-                        <small>호기심과 도전</small>
-                    </button>
-
-                    <button class="experience-card"
-                            data-experience="technology"
-                            aria-pressed="false">
-                        <span class="card-number">04</span>
-                        <strong>IT 학습</strong>
-                        <small>꾸준함과 성장</small>
-                    </button>
-
-                </div>
-
-                <article class="detail-panel"
-                         id="experience-detail"
-                         aria-live="polite">
-                </article>
-
-            </div>
-
-            <h3 class="subheading">성격의 장점과 단점</h3>
-
-            <div class="value-grid personality-grid">
-
-                <article class="value-card">
-                    <span>01 / STRENGTH</span>
-                    <h4>장점</h4>
-                    <strong>차분함과 책임감</strong>
-                    <p>
-                        예상하지 못한 문제가 생겨도 차분하게 상황을 살피고,
-                        맡은 일과 시간 약속을 책임감 있게 지키려고 노력합니다.
-                    </p>
-                </article>
-
-                <article class="value-card">
-                    <span>02 / WEAKNESS</span>
-                    <h4>단점</h4>
-                    <strong>계획에 대한 부담감</strong>
-                    <p>
-                        계획대로 일이 진행되지 않으면 스스로 부담을 느끼는 편입니다.
-                    </p>
-                </article>
-
-            </div>
-
-            <h3 class="subheading">기술 밖의 나</h3>
-
-            <div class="interest-grid">
-
-                <article class="interest-card green-card">
-                    <span class="category-label">01 / READING</span>
-                    <h3>독서</h3>
-                    <p>
-                        다양한 세계관과 인물의 이야기를 접하며
-                        새로운 관점에서 생각하는 것을 좋아합니다.
-                    </p>
-                    
-                </article>
-
-                <article class="interest-card gold-card">
-                    <span class="category-label">02 / TRAVEL</span>
-                    <h3>여행</h3>
-                    <p>
-                        익숙한 일상에서 벗어나 새로운 환경을 경험하고
-                        소중한 사람들과 추억을 쌓는 것을 좋아합니다.
-                    </p>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- 03. 기술 -->
-        <section id="skills" class="section">
-
-            <p class="section-label">03 / TECHNICAL SKILLS</p>
-            <h2>기술을 배우는 과정</h2>
-
-            <p class="section-description">
-                기술의 기본기를 쌓고 실습을 통해 활용 범위를 넓혀가고 있습니다.
-            </p>
-
-            <div class="skill-legend">
-                <span><i class="dot learning"></i> 학습</span>
-                <span><i class="dot practice"></i> 실습</span>
-                <span><i class="dot applied"></i> 결과물 적용</span>
-            </div>
-
-            <p class="guide-text">
-                기술 카드를 선택하면 학습 및 실습 경험을 확인할 수 있습니다.
-            </p>
-
-
-
-           <div class="skills-layout">
-
-    <!-- 위쪽: 인프라 및 보안 -->
-    <div class="skill-section">
-
-            <div class="technical-group blue-card">
-                <p class="category-label">INFRASTRUCTURE</p>
-                <h3>인프라 및 보안</h3>
-                <div id="infra-skills" class="skill-list"></div>
-            </div>
-
-            <article id="infra-detail"
-                    class="detail-panel skill-detail"
-                    aria-live="polite">
-            </article>
-
-        </div>
-
-        <!-- 아래쪽: 개발 및 데이터 -->
-        <div class="skill-section">
-
-                <div class="technical-group green-card">
-                    <p class="category-label">DEVELOPMENT</p>
-                    <h3>개발 및 데이터</h3>
-                    <div id="dev-skills" class="skill-list"></div>
-                </div>
-
-                <article id="dev-detail"
-                        class="detail-panel skill-detail"
-                        aria-live="polite">
-                </article>
-
-            </div>
-
-        </div>
-
-
-            <p class="note">
-                ※ 기술 숙련도 점수가 아닌 실제 학습 및 실습 경험을 나타냅니다.
-            </p>
-
-            <div class="achievement-grid">
-
-                <!-- 자격증 -->
-                <div class="achievement-panel">
-
-                    <p class="category-label">CERTIFICATIONS</p>
-                    <h3>자격증 및 취득 현황</h3>
-
-                    <div class="certificate-card">
-                        <h4>리눅스마스터 2급</h4>
-                        <span class="badge badge-green">취득 완료</span>
-                        <p>2026.09 취득</p>
+            <div class="project-grid">
+                {% for p in featured %}
+                {% set live = p.status == "live" and p.url %}
+                {% if live %}
+                <a class="project-card" href="{{ p.url }}"
+                   {% if p.url.startswith("http") %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                {% else %}
+                <article class="project-card">
+                {% endif %}
+                    <div class="project-thumb thumb-{{ p.icon }}" aria-hidden="true">
+                        {% if p.icon == "arch" %}
+                        <svg viewBox="0 0 160 80"><rect x="14" y="8" width="38" height="64"/><rect x="61" y="8" width="38" height="64"/><rect x="108" y="8" width="38" height="64"/><path d="M22 28h22M22 40h22M22 52h22M69 28h22M69 40h22M69 52h22M116 28h22M116 40h22M116 52h22M52 40h9M99 52h9"/></svg>
+                        {% elif p.icon == "chart" %}
+                        <svg viewBox="0 0 160 80"><path d="M20 4v72h120"/><rect class="fill" x="34" y="48" width="16" height="28"/><rect class="fill" x="60" y="30" width="16" height="46"/><rect class="fill" x="86" y="42" width="16" height="34"/><rect class="fill" x="112" y="14" width="16" height="62"/></svg>
+                        {% elif p.icon == "diary" %}
+                        <svg viewBox="0 0 160 80"><rect x="48" y="6" width="64" height="68" rx="3"/><path d="M60 6v68M70 22h30M70 34h30M70 46h22"/><path d="M44 16h8M44 30h8M44 44h8M44 58h8"/></svg>
+                        {% elif p.icon == "lock" %}
+                        <svg viewBox="0 0 160 80"><rect x="58" y="34" width="44" height="38" rx="4"/><path d="M66 34V24a14 14 0 0 1 28 0v10M80 48v10"/></svg>
+                        {% else %}
+                        <svg viewBox="0 0 160 80"><rect x="22" y="8" width="116" height="64"/><path d="M22 26h116M22 49h116M61 26v46M99 26v46"/></svg>
+                        {% endif %}
                     </div>
-
-                    <div class="certificate-card">
-                        <h4>네트워크관리사 2급</h4>
-                        <span class="badge badge-blue">필기 합격</span>
-                        <p>2026.12.06 실기 예정</p>
-                    </div>
-
-                    <div class="certificate-card">
-                        <h4>정보기기운용기능사</h4>
-                        <span class="badge badge-gold">결과 대기</span>
-                        <p>2026.12.10 발표 예정</p>
-                    </div>
-
-
-                    <!-- ITQ 및 GTQ 취득 내역 확인 후 추가 -->
-
-                </div>
-
-                <!-- 교육과정 -->
-                <div class="achievement-panel">
-
-                    <p class="category-label">EDUCATION</p>
-                    <h3>참여 교육과정</h3>
-
-                    <article class="course-card">
-
-                        <span class="badge badge-blue">진행 중</span>
-
-                        <h4>SKT 연계 교육과정</h4>
-                        <p class="course-date">2026.11 — 2027.02 예정</p>
-
-                        <p>
-                            네트워크 보안, Zero Trust,
-                            AI 기반 보안 자동화 및 프로젝트 학습
+                    <div class="project-body">
+                        <p class="project-cat">{{ p.category }}</p>
+                        <h3>{{ p.title }}</h3>
+                        {% if p.summary %}<p class="project-summary">{{ p.summary }}</p>{% endif %}
+                        <p class="project-meta">
+                            {% if p.role %}<span class="chip">역할 · {{ p.role }}</span>{% endif %}
+                            {% if p.highlight %}<span class="chip chip-ok">{{ p.highlight }}</span>{% endif %}
+                            {% if not live %}<span class="badge badge-wip">진행 중</span>{% endif %}
                         </p>
+                        {% if live %}<span class="project-more">프로젝트 상세 보기 →</span>{% endif %}
+                    </div>
+                {% if live %}</a>{% else %}</article>{% endif %}
+                {% endfor %}
+            </div>
 
-                        <div class="tag-list">
-                            <span>Network</span>
-                            <span>Security</span>
-                            <span>AI</span>
-                        </div>
-                        <a class="course-link"
-                            href="https://app.notion.com/p/41cd529035978000bfbfdc664273dcc6?v=f28d5290359782ac8e7c88fafeacc88b&amp;source=copy_link"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            학습 기록 보기 ↗
-                        </a>  
-                    </article>
-
-                    <article class="course-card">
-
-                        <span class="badge badge-blue">진행 중</span>
-
-                        <h4>공공데이터 분석 및 머신러닝 실무</h4>
-                        <p class="course-date">2026.09 — 2027.01 예정</p>
-
-                        <p>
-                            Python과 DBMS를 활용한 데이터 처리,
-                            분석 및 머신러닝 기초 학습
-                        </p>
-
-                        <div class="tag-list">
-                            <span>Python</span>
-                            <span>DBMS</span>
-                            <span>Data</span>
-                        </div>
-                        <a class="course-link"
-                        href="https://app.notion.com/p/3f6d5290359780969a9bd3ae6b2c3f07?v=dd9d5290359782af833c086506d78a9b&amp;source=copy_link"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                            학습 기록 보기 ↗
+            <div class="archive" id="archive" hidden>
+                <h3 class="archive-title">전체 프로젝트</h3>
+                <p class="archive-note">링크가 없는 항목은 공개 범위를 확인한 뒤 연결합니다.</p>
+                <ul class="archive-list">
+                    {% for p in archive %}
+                    <li>
+                        {% if p.status == "live" and p.url %}
+                        <a href="{{ p.url }}" {% if p.url.startswith("http") %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                            <strong>{{ p.title }}</strong><span>{{ p.stack }}</span>
+                            <em aria-hidden="true">{{ "↗" if p.url.startswith("http") else "→" }}</em>
                         </a>
-                    </article>
+                        {% else %}
+                        <div class="is-wip">
+                            <strong>{{ p.title }}</strong><span>{{ p.stack }}</span>
+                            <em class="badge badge-wip">준비 중</em>
+                        </div>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
 
-                </div>
+    <!-- 03 ABOUT -->
+    <section class="section section-tint" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+            <p class="eyebrow">02 — ABOUT ME</p>
+            <h2 id="about-title">Who I am.</h2>
+            <p class="section-lead">진로 전환 계기 · 경험 · 성장 방향</p>
+
+            <div class="about-grid">
+                <article class="about-card">
+                    <p class="about-step">01 · 계기</p>
+                    <h3>코딩과의 첫 만남</h3>
+                    <p>
+                        유아교육과 재학 중 졸업작품을 제작하며 아두이노를 활용한 간단한 코딩을 접했습니다.
+                        이를 계기로 IT 분야에 관심을 갖게 되었고, 다양한 직무를 탐색하며 네트워크·인프라 분야로 진로를 구체화했습니다.
+                    </p>
+                </article>
+                <article class="about-card">
+                    <p class="about-step">02 · 경험</p>
+                    <h3>운영과 사람을 배운 시간</h3>
+                    <p>
+                        약 4년 10개월간 카페에서 근무하며 매장 운영, 재고 관리, 직원 교육 등을 경험했습니다.
+                        현재는 SKT ALEPH와 공공데이터·머신러닝 교육을 통해 다양한 IT 기술을 학습하고 있습니다.
+                    </p>
+                </article>
+                <article class="about-card">
+                    <p class="about-step">03 · 방향</p>
+                    <h3>안정적인 IT 환경을 만드는 사람</h3>
+                    <p>
+                        네트워크와 시스템에 대한 이해를 바탕으로 안정적인 IT 환경을 구축하고 운영할 수 있는 엔지니어로 성장하고자 합니다.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 STRENGTHS: 상황 · 행동 · 결과 -->
+    <section class="section" id="strengths" aria-labelledby="strengths-title">
+        <div class="wrap">
+            <p class="eyebrow">03 — MY STRENGTHS</p>
+            <h2 id="strengths-title">What I bring.</h2>
+            <p class="section-lead">강점을 선택하면 상황 · 행동 · 결과와 근거가 펼쳐집니다.</p>
+
+            <div class="strength-grid">
+
+                <article class="strength">
+                    <button type="button" class="strength-toggle" aria-expanded="false" aria-controls="s1">
+                        <span class="strength-name">책임감</span>
+                        <span class="strength-sum">카페 발주·재고·운영 담당 · 약 4년 10개월 근무</span>
+                        <span class="strength-hint">경험 및 근거 <i aria-hidden="true">＋</i></span>
+                    </button>
+                    <div class="strength-detail" id="s1" hidden>
+                        <dl class="star">
+                            <div><dt>상황</dt><dd>카페에서 근무하며 매장 운영과 함께 발주와 재고 관리를 맡았습니다.</dd></div>
+                            <div><dt>행동</dt><dd>재고를 확인해 발주하고 오픈·마감과 고객 응대를 맡았으며, 신규 직원 교육 일부를 담당했습니다.</dd></div>
+                            <div><dt>결과</dt><dd>2022.01부터 2026.11까지 약 4년 10개월 동안 근무를 이어 갔습니다.</dd></div>
+                        </dl>
+                        <p class="strength-evi">근거 · <a class="link" href="#career">경력 타임라인 →</a></p>
+                    </div>
+                </article>
+
+                <article class="strength">
+                    <button type="button" class="strength-toggle" aria-expanded="false" aria-controls="s2">
+                        <span class="strength-name">문제 해결력</span>
+                        <span class="strength-sum">검증 오류 원인 분석 · 회귀 테스트 139개 통과</span>
+                        <span class="strength-hint">경험 및 근거 <i aria-hidden="true">＋</i></span>
+                    </button>
+                    <div class="strength-detail" id="s2" hidden>
+                        <dl class="star">
+                            <div><dt>상황</dt><dd>TRUST OPS 프로젝트의 검증 과정에서 오류가 발생했습니다.</dd></div>
+                            <div><dt>행동</dt><dd>오류의 원인을 분석하고, 원인이 된 의존성 문제를 해결했습니다.</dd></div>
+                            <div><dt>결과</dt><dd>회귀 테스트 139개를 모두 통과했습니다.</dd></div>
+                        </dl>
+                        <p class="strength-evi">근거 · <a class="link" href="#portfolio">TRUST OPS 프로젝트 →</a></p>
+                    </div>
+                </article>
+
+                <article class="strength">
+                    <button type="button" class="strength-toggle" aria-expanded="false" aria-controls="s3">
+                        <span class="strength-name">체계적인 업무 관리</span>
+                        <span class="strength-sum">6인 팀 프로젝트 역할·일정·DB 설계 관리</span>
+                        <span class="strength-hint">경험 및 근거 <i aria-hidden="true">＋</i></span>
+                    </button>
+                    <div class="strength-detail" id="s3" hidden>
+                        <dl class="star">
+                            <div><dt>상황</dt><dd>6인 팀 프로젝트 SEOUL GUARDIANS에서 PM과 DB 설계를 맡았습니다.</dd></div>
+                            <div><dt>행동</dt><dd>팀원의 역할과 일정을 관리하고 데이터베이스 구조를 설계했습니다.</dd></div>
+                            <div><dt>결과</dt><dd>WBS와 ERD 등 진행 산출물을 작성해 팀의 작업 기준으로 사용하고 있습니다.</dd></div>
+                        </dl>
+                        <p class="strength-evi">근거 · <a class="link" href="#portfolio">SEOUL GUARDIANS 프로젝트 →</a></p>
+                    </div>
+                </article>
 
             </div>
 
-        </section>
-
-        <!-- 04. 미래 -->
-        <section id="future" class="section">
-
-            <p class="section-label">04 / MY FUTURE</p>
-            <h2>앞으로 연결하고 싶은 미래</h2>
-
-            <p class="section-description">
-                안정적인 시스템과 네트워크를 운영할 수 있는
-                엔지니어를 목표로 성장하고 있습니다.
-            </p>
-
-            <div class="timeline">
-
-                <article class="timeline-item current">
-                    <p class="timeline-date">NOW · 현재</p>
-                    <h3>IT 기본기 및 실습 경험</h3>
-                    <p>Linux, Network, Python, DBMS 학습</p>
-                </article>
-
-                <article class="timeline-item">
-                    <p class="timeline-date">STEP 01 · 단기</p>
-                    <h3>프로젝트 경험 및 기술 역량 강화</h3>
-                    <p>AI 기반 보안 자동화 및 팀 프로젝트 경험</p>
-                </article>
-
-                <article class="timeline-item">
-                    <p class="timeline-date">STEP 02 · 중기</p>
-                    <h3>IT 인프라 및 네트워크 분야 취업</h3>
-                    <p>실무 환경에서 시스템과 네트워크 운영 경험 확보</p>
-                </article>
-
-                <article class="timeline-item">
-                    <p class="timeline-date">STEP 03 · 장기</p>
-                    <h3>인프라 자동화 역량 확보</h3>
-                    <p>AI와 Python을 활용한 효율적인 인프라 운영</p>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- 05. 공개 정보 -->
-        <section id="privacy" class="section">
-
-            <p class="section-label">05 / PRIVACY</p>
-            <h2>정보 공개 원칙</h2>
-
-            <div class="purpose-box">
-                <h3>이 공간을 만든 이유</h3>
+            <div class="improve">
+                <p class="improve-label">보완할 점</p>
                 <p>
-                    IT 분야에서 함께 배우고 협업하는 사람들에게
-                    저의 경험과 가치관, 기술 학습 과정 및
-                    앞으로의 성장 방향을 전달하기 위해 제작했습니다.
+                    완성도에 집중하다 보면 세부 작업에 시간이 많이 드는 경우가 있어,
+                    작업마다 우선순위와 단계별 완료 기준을 먼저 정하고 진행하고 있습니다.
                 </p>
             </div>
+        </div>
+    </section>
 
+    <!-- 05 CAREER & SKILLS -->
+    <section class="section section-tint" id="career" aria-labelledby="career-title">
+        <div class="wrap">
+            <p class="eyebrow">04 — CAREER &amp; SKILLS</p>
+            <h2 id="career-title">Career &amp; Skills.</h2>
+
+            <div class="career-grid">
+                <div class="info-card">
+                    <h3>경력 및 교육</h3>
+                    <ol class="timeline-list">
+                        <li>
+                            <p class="t-date">2026.11 — 현재</p>
+                            <p class="t-title">SKT ALEPH <span class="badge badge-blue">진행 중</span></p>
+                            <p>Linux·가상화, 웹·DB, 모니터링·자동화, 협업</p>
+                        </li>
+                        <li>
+                            <p class="t-date">2026.11 — 현재</p>
+                            <p class="t-title">공공데이터 · 머신러닝 교육 <span class="badge badge-blue">진행 중</span></p>
+                            <p>Python, API, 데이터 수집·전처리·시각화·분류</p>
+                            <a class="link" href="{{ links.notion_data }}" target="_blank" rel="noopener noreferrer">학습 기록 ↗</a>
+                        </li>
+                        <li>
+                            <p class="t-date">2022.01 — 2026.11 · 약 4년 10개월</p>
+                            <p class="t-title">카페 근무</p>
+                            <p>매장 운영, 발주·재고, 고객 응대, 신규 직원 교육 일부, 오픈·마감</p>
+                        </li>
+                        <li>
+                            <p class="t-date">졸업</p>
+                            <p class="t-title">대림대학교 유아교육과</p>
+                            <p>3년제 전문학사 · 졸업작품에서 아두이노 활용</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="info-card">
+                    <h3>자격증</h3>
+                    <ul class="cert-list">
+                        <li><span>리눅스마스터 2급</span><span class="badge badge-green">취득</span></li>
+                        <li><span>네트워크관리사 2급</span><span class="badge badge-green">취득</span></li>
+                        <li><span>정보기기운용기능사</span><span class="badge badge-green">취득</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="skills-title">기술 및 도구</h3>
+            <p class="skills-note">숙련도 점수 대신 실제로 다뤄 본 범위를 적었습니다.</p>
+            <div class="skill-grid">
+                <div class="skill-card"><h4>Network</h4><ul class="tags"><li>TCP/IP</li><li>OSI 7 Layer</li><li>IP</li><li>Subnetting</li></ul><p class="skill-level">이론 학습</p></div>
+                <div class="skill-card"><h4>Infrastructure</h4><ul class="tags"><li>Linux</li><li>Ubuntu</li><li>Rocky Linux</li><li>VMware</li><li>Docker</li></ul></div>
+                <div class="skill-card"><h4>Database</h4><ul class="tags"><li>MySQL</li><li>SQLite</li><li>SQL</li><li>ERD</li></ul></div>
+                <div class="skill-card"><h4>Development</h4><ul class="tags"><li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Flask</li></ul></div>
+                <div class="skill-card"><h4>Data &amp; ML</h4><ul class="tags"><li>Pandas</li><li>Matplotlib</li><li>Scikit-learn</li><li>Selenium</li><li>REST API</li></ul></div>
+                <div class="skill-card"><h4>Security</h4><ul class="tags"><li>Wazuh</li><li>Shuffle</li><li>Zero Trust</li></ul></div>
+                <div class="skill-card"><h4>Collaboration</h4><ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Jupyter</li><li>Notion</li></ul></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 공개 원칙 -->
+    <section class="section section-compact" id="privacy" aria-labelledby="privacy-title">
+        <div class="wrap">
+            <p class="eyebrow">05 — PRIVACY</p>
+            <h2 id="privacy-title">공개 원칙</h2>
             <div class="privacy-grid">
-
-                <article class="privacy-card green-card">
-                    <h3>PUBLIC · 공개 정보</h3>
+                <div class="privacy-card public">
+                    <h3>공개하는 정보</h3>
                     <ul>
-                        <li>이름 및 이메일</li>
-                        <li>전공 및 근무 경험</li>
-                        <li>기술 학습 및 자격증</li>
-                        <li>관심사 및 진로 목표</li>
+                        <li>이름과 희망 직무</li>
+                        <li>교육 · 경력 · 취득 자격증</li>
+                        <li>공개 가능한 프로젝트와 기술 기록</li>
+                        <li>GitHub와 연락용 이메일</li>
                     </ul>
-                </article>
-
-                <article class="privacy-card gold-card">
-                    <h3>PRIVATE · 비공개 정보</h3>
+                </div>
+                <div class="privacy-card private">
+                    <h3>공개하지 않는 정보</h3>
                     <ul>
-                        <li>개인 전화번호</li>
-                        <li>상세 주소 및 생년월일</li>
-                        <li>가족 관련 정보</li>
-                        <li>금융 및 계정 정보</li>
+                        <li>휴대전화 번호와 상세 주소</li>
+                        <li>생년월일과 자격증 번호</li>
+                        <li>금융·계정 정보, 비밀번호·토큰·API 키</li>
+                        <li>지원 기업 목록, 희망 연봉, 팀 내부 자료</li>
                     </ul>
-                </article>
-
+                </div>
             </div>
+            <p class="note">공개하지 않는 정보는 화면에서 숨긴 것이 아니라 페이지, 배포 파일, 소스 코드와 Git 기록에 처음부터 넣지 않았습니다.</p>
+        </div>
+    </section>
 
-        </section>
+</main>
 
-        <footer>
-            <p>© 2026 Seongeun Jeong</p>
-            <div class="footer-contact"><span>Email</span>
-                <button type="button" class="footer-copy" id="copy-email">tjddms898@gmail.com</button>
-                <span class="copy-status" id="copy-status" role="status"></span>
-            </div>
-        </footer>
-
-    </main>
+<!-- CONTACT -->
+<footer class="footer" id="contact">
+    <div class="wrap footer-inner">
+        <p class="footer-brand">SEONGEUN J. © 2026</p>
+        <div class="footer-links">
+            <a href="{{ links.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href="{{ links.source }}" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="copy-email" data-email="{{ links.email }}">
+                {{ links.email }} <span class="copy-state" aria-live="polite">복사</span>
+            </button>
+            <span aria-hidden="true">·</span>
+            <a href="#top" class="to-top">맨 위로 ↑</a>
+        </div>
+    </div>
+</footer>
 
 </body>
 </html>
