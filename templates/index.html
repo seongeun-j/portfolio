@@ -48,9 +48,6 @@
                     네트워크와 시스템 인프라를 중심으로 개발, 데이터 분석, 자동화 등 다양한 IT 기술을 배우고 있습니다.
                     직접 구현하고 검증하며 쌓아 온 경험과 결과물을 기록합니다.
                 </p>
-                <p class="hero-purpose">
-                    이 페이지는 IT 기업 채용 담당자와 기술 실무진에게 저의 학습 과정, 업무 태도, 실제 구현 경험을 전달하기 위해 만들었습니다.
-                </p>
                 <div class="hero-actions">
                     <a class="btn btn-light" href="#portfolio">프로젝트 보기 →</a>
                     <a class="btn btn-ghost" href="{{ links.notion_network }}" target="_blank" rel="noopener noreferrer">Notion ↗</a>
@@ -94,7 +91,7 @@
                 <article class="project-card">
                     <div class="project-thumb {% if not p.image %}thumb-{{ p.icon }}{% endif %}">
                         {% if p.image %}
-                        <img src="{{ p.image }}" alt="{{ p.image_alt }}" width="760" height="316" loading="eager">
+                        <img src="{{ p.image }}" alt="{{ p.image_alt }}" width="760" height="254" loading="eager"{% if p.image_pos %} style="object-position: {{ p.image_pos }}"{% endif %}>
                         {% elif p.icon == "arch" %}
                         <svg viewBox="0 0 160 80" aria-hidden="true"><rect x="14" y="8" width="38" height="64"/><rect x="61" y="8" width="38" height="64"/><rect x="108" y="8" width="38" height="64"/><path d="M22 28h22M22 40h22M22 52h22M69 28h22M69 40h22M69 52h22M116 28h22M116 40h22M116 52h22M52 40h9M99 52h9"/></svg>
                         {% else %}
@@ -359,6 +356,7 @@
         <div class="wrap">
             <p class="eyebrow">05 — PRIVACY</p>
             <h2 id="privacy-title">공개 원칙</h2>
+            <p class="page-purpose"><strong>이 페이지의 목적</strong> IT 기업 채용 담당자와 기술 실무진에게 저의 학습 과정, 업무 태도, 실제 구현 경험을 전달합니다.</p>
             <div class="privacy-grid">
                 <div class="privacy-card public">
                     <h3>공개하는 정보</h3>
