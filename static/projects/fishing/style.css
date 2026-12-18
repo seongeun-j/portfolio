@@ -1,0 +1,1113 @@
+/* ========================================
+   1. 기본 설정
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #101d2b;
+  color: #f4f8fc;
+  font-family: Arial, sans-serif;
+}
+
+
+/* ========================================
+   2. 게임 화면
+======================================== */
+
+.game {
+  width: min(100% - 24px, 720px);
+  padding: 20px;
+  background: #20394b;
+  border: 2px solid #53788b;
+  border-radius: 18px;
+}
+
+header,
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.status {
+  margin: 18px 0 12px;
+  color: #c9e2ee;
+  font-size: 14px;
+}
+
+
+/* ========================================
+   3. 바다와 물고기
+======================================== */
+
+.sea {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(#397f9c, #123e58);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.fish {
+  font-size: 100px;
+}
+
+.sea h2 {
+  margin: 8px 0;
+}
+
+.sea p {
+  margin: 0;
+  color: #c9e2ee;
+}
+
+
+/* ========================================
+   4. 확률 · 비용 · 판매가
+======================================== */
+
+.info {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.info span {
+  display: block;
+  font-size: 13px;
+  color: #b9d0dc;
+}
+
+.info strong {
+  display: block;
+  margin-top: 5px;
+}
+
+
+/* ========================================
+   5. 버튼
+======================================== */
+
+button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  flex: 1;
+  font-size: 16px;
+}
+
+.challenge {
+  background: #f5c65b;
+  color: #30230a;
+}
+
+.sell {
+  background: #d9edf5;
+  color: #17394b;
+}
+
+
+/* ========================================
+   6. 게임 메시지 · 장착 낚싯대
+======================================== */
+
+.message {
+  min-height: 20px;
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: #c9e2ee;
+}
+
+
+/* ========================================
+   7. 상점 팝업
+======================================== */
+
+.shop-dialog {
+  width: min(100% - 32px, 420px);
+  padding: 24px;
+  border: 2px solid #7194a5;
+  border-radius: 16px;
+  background: #20394b;
+  color: #f4f8fc;
+  box-shadow: 0 20px 60px #0008;
+}
+
+.shop-dialog::backdrop {
+  background: #07121dcc;
+}
+
+.shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shop-header h2 {
+  margin: 0;
+}
+
+.shop-header button {
+  background: transparent;
+  color: white;
+  font-size: 20px;
+}
+
+.shop-gold {
+  color: #f5c65b;
+}
+
+
+/* ========================================
+   8. 상점 아이템
+======================================== */
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #142c3c;
+}
+
+.item-icon {
+  font-size: 55px;
+}
+
+.item-detail h3 {
+  margin: 0 0 8px;
+}
+
+.item-detail p {
+  margin: 0 0 10px;
+  color: #b9d0dc;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.item-detail strong {
+  color: #f5c65b;
+}
+
+
+/* ========================================
+   9. 상점 구매 버튼 · 안내
+======================================== */
+
+.buy-btn {
+  width: 100%;
+  background: #f5c65b;
+  color: #30230a;
+  font-size: 16px;
+}
+
+.shop-notice {
+  min-height: 20px;
+  margin-bottom: 0;
+  color: #c9e2ee;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 기존 상점 디자인 유지 + 크기 축소 */
+#shopDialog {
+  padding: 16px;
+}
+
+#shopDialog .shop-header h2 {
+  font-size: 20px;
+}
+
+#shopDialog .shop-gold,
+#shopDialog .shop-category {
+  margin: 8px 0;
+}
+
+#shopDialog .shop-item {
+  margin: 6px 0;
+  padding: 10px 12px;
+  gap: 12px;
+}
+
+#shopDialog .item-icon {
+  font-size: 34px;
+}
+
+#shopDialog .item-detail h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+#shopDialog .item-detail p {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+#shopDialog .buy-btn {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+#shopDialog .shop-notice {
+  min-height: 0;
+  margin: 8px 0 0;
+}
+
+
+/* 도감 버튼 */
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.header-actions button {
+  padding: 8px 10px;
+}
+
+/* 물고기 도감 */
+.collection-dialog {
+  width: min(calc(100% - 24px), 560px);
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.collection-progress {
+  margin: 10px 0;
+  color: #f5c65b;
+  font-weight: bold;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.collection-card {
+  min-width: 0;
+  padding: 12px 6px;
+  border: 1px solid #53788b;
+  border-radius: 10px;
+  background: #142c3c;
+  text-align: center;
+}
+
+.collection-icon {
+  font-size: 32px;
+}
+
+.collection-name {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+.collection-card.locked {
+  color: #a9bfcb;
+}
+
+@media (max-width: 400px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 스페셜 포획 카드 */
+.special-dialog {
+  width: min(calc(100% - 32px), 340px);
+  padding: 24px;
+  border: 2px solid #f5c65b;
+  text-align: center;
+}
+
+.special-label {
+  margin: 0;
+  color: #f5c65b;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.special-image {
+  margin: 16px 0 8px;
+  font-size: 80px;
+}
+
+.special-dialog h2 {
+  margin: 0 0 8px;
+}
+
+.special-info {
+  margin: 16px 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: #142c3c;
+}
+
+.special-info p {
+  margin: 6px 0;
+}
+
+.special-info strong {
+  color: #f5c65b;
+}
+
+/* 효과 줄이기 설정 */
+.effect-option {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.effect-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: #ffd166;
+}
+
+/* 체크하는 즉시 움직임 최소화 */
+html.reduce-effects *,
+html.reduce-effects *::before,
+html.reduce-effects *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* 게임 하단 */
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #53788b;
+}
+
+.game-footer p {
+  margin: 0;
+  color: #f5c65b;
+  font-size: 14px;
+}
+
+#settingsBtn {
+  background: #142c3c;
+  color: #f4f8fc;
+  border: 1px solid #7194a5;
+}
+
+/* 설정 창 */
+#settingsDialog .effect-option {
+  justify-content: flex-start;
+  margin: 20px 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #142c3c;
+}
+
+.settings-note {
+  margin: 0 0 18px;
+  color: #c9e2ee;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.shop-dialog {
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+/* 게임 내 확인창 */
+.confirm-dialog {
+  width: min(calc(100% - 32px), 360px);
+  padding: 24px;
+  text-align: center;
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+
+#confirmDescription {
+  margin: 0 0 22px;
+  color: #c9e2ee;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.confirm-actions button {
+  flex: 1;
+  min-height: 44px;
+}
+
+#confirmCancelBtn {
+  background: #d9edf5;
+  color: #17394b;
+}
+
+#confirmOkBtn {
+  background: #f5c65b;
+  color: #30230a;
+}
+
+#confirmOkBtn.is-danger {
+  background: #b93838;
+  color: #fff;
+}
+
+.danger-btn {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid #e99b9b;
+  background: transparent;
+  color: #ffd0d0;
+  font-size: 14px;
+}
+
+/* 스페셜 어망 */
+#netDialog {
+  width: min(calc(100% - 24px), 620px);
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+#netTitle {
+  margin: 0 0 8px;
+}
+
+#netDialog > p {
+  margin: 0 0 20px;
+  color: #c9e2ee;
+  line-height: 1.5;
+}
+
+#netList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.net-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid #53788b;
+  border-radius: 12px;
+  background: #142c3c;
+  text-align: center;
+}
+
+.net-icon {
+  font-size: 56px;
+  line-height: 1.2;
+}
+
+.net-card h3 {
+  margin: 10px 0 8px;
+  font-size: 17px;
+}
+
+.net-card p {
+  margin: 3px 0;
+  color: #c9e2ee;
+  font-size: 14px;
+}
+
+.net-card strong {
+  color: #f5c65b;
+}
+
+.net-card button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  background: #f5c65b;
+  color: #30230a;
+}
+
+.net-empty {
+  grid-column: 1 / -1;
+  padding: 28px 12px;
+  border-radius: 12px;
+  background: #142c3c;
+  color: #c9e2ee;
+  text-align: center;
+}
+
+#closeNetBtn {
+  display: block;
+  min-height: 44px;
+  margin: 20px 0 0 auto;
+  background: #d9edf5;
+  color: #17394b;
+}
+
+@media (max-width: 480px) {
+  #netDialog {
+    padding: 16px;
+  }
+
+  #netList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 낚시 상점 — 한눈에 보는 압축형 */
+#shopDialog {
+  width: min(calc(100% - 24px), 460px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 14px 16px;
+}
+
+#shopDialog .shop-header h2 {
+  font-size: 20px;
+}
+
+#shopDialog .shop-header button {
+  padding: 4px 8px;
+}
+
+#shopDialog .shop-gold {
+  margin: 4px 0 8px;
+  font-size: 14px;
+}
+
+#shopDialog .shop-category {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  color: #c9e2ee;
+}
+
+#shopDialog .shop-item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 7px 10px;
+}
+
+#shopDialog .item-icon {
+  width: 76px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 30px;
+  line-height: 1;
+}
+
+#shopDialog .item-detail {
+  min-width: 0;
+}
+
+#shopDialog .item-detail h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+#shopDialog .item-detail p {
+  margin: 0 0 2px;
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#shopDialog .item-detail strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+#shopDialog #protectCount {
+  margin: 2px 0 0;
+}
+
+#shopDialog .buy-btn {
+  min-height: 36px;
+  margin: 0 0 5px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+#shopDialog .shop-notice {
+  min-height: 0;
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+#shopDialog .shop-notice:empty {
+  display: none;
+}
+
+/* 터치 화면에서는 구매 버튼을 누르기 쉽게 */
+@media (pointer: coarse) {
+  #shopDialog .buy-btn,
+  #shopDialog .shop-header button {
+    min-height: 44px;
+  }
+}
+
+/* 놓침 방지권 상품 칸 */
+#shopDialog .shop-item:has(#protectPrice) {
+  min-height: 88px;
+  padding: 10px;
+}
+
+/* 낚시 상점 — 상품 카드 크기 조정 */
+#shopDialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 24px), 520px);
+  max-height: calc(100dvh - 24px);
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+#shopDialog .shop-item {
+  box-sizing: border-box;
+  grid-template-columns: 76px minmax(0, 1fr);
+  min-height: 94px;
+  gap: 12px;
+  margin: 0 0 4px;
+  padding: 12px 14px;
+}
+
+#shopDialog .item-icon {
+  width: 76px;
+  font-size: 30px;
+}
+
+#shopDialog .item-detail h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+#shopDialog .item-detail p {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+#shopDialog .item-detail strong {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+#shopDialog .buy-btn {
+  margin-bottom: 6px;
+}
+
+/* 화면 높이가 부족할 때만 조금 더 압축 */
+@media (max-height: 700px) {
+  #shopDialog {
+    padding: 12px 16px;
+  }
+
+  #shopDialog .shop-item {
+    min-height: 76px;
+    padding: 7px 12px;
+  }
+}
+
+/* 모바일 상단: 제목 한 줄 + 버튼 세 개 한 줄 */
+@media (max-width: 600px) {
+  .game > header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .game > header h1 {
+    margin: 0;
+    font-size: clamp(21px, 6vw, 28px);
+    white-space: nowrap;
+  }
+
+  .game > header > .header-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .game > header > .header-actions > button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 2px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+/* ========================================
+   게임 방법
+======================================== */
+
+.footer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#helpBtn {
+  background: #142c3c;
+  color: #f4f8fc;
+  border: 1px solid #7194a5;
+}
+
+#helpDialog {
+  width: min(calc(100% - 24px), 520px);
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.help-goal {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid #f5c65b;
+  border-radius: 10px;
+  background: #142c3c;
+  text-align: center;
+}
+
+.help-goal h3 {
+  margin: 0 0 8px;
+  color: #f5c65b;
+}
+
+.help-goal p {
+  margin: 0;
+}
+
+.help-section {
+  margin: 10px 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #142c3c;
+}
+
+.help-section h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #f5c65b;
+}
+
+.help-section p {
+  margin: 5px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c9e2ee;
+}
+
+#helpDoneBtn {
+  margin-top: 12px;
+  min-height: 44px;
+}
+
+@media (max-width: 480px) {
+  .footer-actions {
+    width: 100%;
+  }
+
+  .footer-actions button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  #helpDialog {
+    padding: 16px;
+  }
+}
+
+/* 게임 방법 — PC 화면 2열 배치 */
+@media (min-width: 769px) {
+
+  #helpDialog {
+    width: min(calc(100% - 32px), 860px);
+    max-height: calc(100dvh - 32px);
+    padding: 18px;
+  }
+
+  #helpDialog[open] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #helpDialog .shop-header,
+  #helpDialog .help-goal,
+  #helpDialog .help-section:last-of-type,
+  #helpDoneBtn {
+    grid-column: 1 / -1;
+  }
+
+  #helpDialog .help-goal {
+    margin: 0;
+    padding: 10px;
+  }
+
+  #helpDialog .help-section {
+    margin: 0;
+    padding: 12px;
+  }
+
+  #helpDialog .help-section h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+
+  #helpDialog .help-section p {
+    margin: 3px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  #helpDoneBtn {
+    margin: 0;
+    min-height: 40px;
+  }
+}
+/* 장착 낚싯대 및 놓침 방지권 */
+.equipment-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.equipment-status p {
+  margin: 0;
+  font-size: 14px;
+  color: #c9e2ee;
+}
+
+#rodStatus {
+  text-align: left;
+}
+
+#protectStatus {
+  text-align: right;
+}
+
+/* 모바일 화면 */
+@media (max-width: 480px) {
+  .equipment-status {
+    gap: 6px;
+  }
+
+  .equipment-status p {
+    font-size: 12px;
+  }
+}
+
+/* 모바일 스페셜 어망 카드 크기 조정 */
+@media (max-width: 600px) {
+
+  #netDialog {
+    box-sizing: border-box;
+    padding: 14px;
+  }
+
+  #netDialog > p {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  #netList {
+    gap: 8px;
+  }
+
+  .net-card {
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .net-icon {
+    font-size: 36px;
+  }
+
+  .net-card h3 {
+    margin: 6px 0 4px;
+    font-size: 14px;
+  }
+
+  .net-card p {
+    margin: 2px 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .net-card button {
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+
+/* 모바일 스페셜 어망 2열 배치 */
+@media (max-width: 600px) {
+
+  #netList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #netList .net-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 6px;
+  }
+
+  #netList .net-icon {
+    font-size: 34px;
+  }
+
+  #netList .net-card h3 {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+
+  #netList .net-card p {
+    font-size: 11px;
+    margin: 3px 0;
+  }
+
+  #netList .net-card button {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+}
+
+/* 모바일 게임 화면 레이아웃 고정 */
+@media (max-width: 600px) {
+
+  /* 전체 게임 틀 */
+  .game {
+  box-sizing: border-box;
+  height: 800px;
+  min-height: 800px;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+
+  /* 물고기 표시 영역 */
+  .sea {
+    height: 250px;
+    min-height: 250px;
+    max-height: 250px;
+    flex-shrink: 0;
+  }
+
+  /* 성공 및 실패 메시지 영역 */
+  #message {
+    box-sizing: border-box;
+    height: 66px;
+    min-height: 66px;
+    max-height: 66px;
+    flex-shrink: 0;
+    line-height: 22px;
+    margin: 10px 0;
+    align-content: center;
+    text-align: center;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+  }
+
+  /* 장비 정보 영역 */
+  .equipment-status {
+    min-height: 24px;
+    flex-shrink: 0;
+  }
+
+  .game-footer {
+  margin-top: auto;
+  flex-shrink: 0;
+  padding-top: 12px;
+}
+}
+
+/* 상점 하단 구매 안내 */
+.shop-notice {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #a8c5d4;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 게임 일시정지 버튼 */
+#pauseBtn {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 16px;
+  background: #d9edf5;
+  color: #17394b;
+  font-size: 15px;
+}
+
+#pauseBtn.is-paused {
+  background: #f5c65b;
+  color: #30230a;
+}

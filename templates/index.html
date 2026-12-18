@@ -91,38 +91,36 @@
 
             <div class="project-grid">
                 {% for p in featured %}
-                {% set live = p.status == "live" and p.url %}
-                {% if live %}
-                <a class="project-card" href="{{ p.url }}"
-                   {% if p.url.startswith("http") %}target="_blank" rel="noopener noreferrer"{% endif %}>
-                {% else %}
                 <article class="project-card">
-                {% endif %}
-                    <div class="project-thumb thumb-{{ p.icon }}" aria-hidden="true">
-                        {% if p.icon == "arch" %}
-                        <svg viewBox="0 0 160 80"><rect x="14" y="8" width="38" height="64"/><rect x="61" y="8" width="38" height="64"/><rect x="108" y="8" width="38" height="64"/><path d="M22 28h22M22 40h22M22 52h22M69 28h22M69 40h22M69 52h22M116 28h22M116 40h22M116 52h22M52 40h9M99 52h9"/></svg>
-                        {% elif p.icon == "chart" %}
-                        <svg viewBox="0 0 160 80"><path d="M20 4v72h120"/><rect class="fill" x="34" y="48" width="16" height="28"/><rect class="fill" x="60" y="30" width="16" height="46"/><rect class="fill" x="86" y="42" width="16" height="34"/><rect class="fill" x="112" y="14" width="16" height="62"/></svg>
-                        {% elif p.icon == "diary" %}
-                        <svg viewBox="0 0 160 80"><rect x="48" y="6" width="64" height="68" rx="3"/><path d="M60 6v68M70 22h30M70 34h30M70 46h22"/><path d="M44 16h8M44 30h8M44 44h8M44 58h8"/></svg>
-                        {% elif p.icon == "lock" %}
-                        <svg viewBox="0 0 160 80"><rect x="58" y="34" width="44" height="38" rx="4"/><path d="M66 34V24a14 14 0 0 1 28 0v10M80 48v10"/></svg>
+                    <div class="project-thumb {% if not p.image %}thumb-{{ p.icon }}{% endif %}">
+                        {% if p.image %}
+                        <img src="{{ p.image }}" alt="{{ p.image_alt }}" width="760" height="316" loading="eager">
+                        {% elif p.icon == "arch" %}
+                        <svg viewBox="0 0 160 80" aria-hidden="true"><rect x="14" y="8" width="38" height="64"/><rect x="61" y="8" width="38" height="64"/><rect x="108" y="8" width="38" height="64"/><path d="M22 28h22M22 40h22M22 52h22M69 28h22M69 40h22M69 52h22M116 28h22M116 40h22M116 52h22M52 40h9M99 52h9"/></svg>
                         {% else %}
-                        <svg viewBox="0 0 160 80"><rect x="22" y="8" width="116" height="64"/><path d="M22 26h116M22 49h116M61 26v46M99 26v46"/></svg>
+                        <svg viewBox="0 0 160 80" aria-hidden="true"><rect x="22" y="8" width="116" height="64"/><path d="M22 26h116M22 49h116M61 26v46M99 26v46"/></svg>
                         {% endif %}
                     </div>
                     <div class="project-body">
                         <p class="project-cat">{{ p.category }}</p>
                         <h3>{{ p.title }}</h3>
-                        {% if p.summary %}<p class="project-summary">{{ p.summary }}</p>{% endif %}
+                        <p class="project-summary">{{ p.summary }}</p>
                         <p class="project-meta">
-                            {% if p.role %}<span class="chip">역할 · {{ p.role }}</span>{% endif %}
-                            {% if p.highlight %}<span class="chip chip-ok">{{ p.highlight }}</span>{% endif %}
-                            {% if not live %}<span class="badge badge-wip">진행 중</span>{% endif %}
+                            {% for c in p.chips %}<span class="chip">{{ c }}</span>{% endfor %}
+                            {% if p.status != "live" %}<span class="badge badge-wip">진행 중</span>{% endif %}
                         </p>
-                        {% if live %}<span class="project-more">프로젝트 상세 보기 →</span>{% endif %}
+                        {% if p.stack %}<p class="project-stack">{{ p.stack }}</p>{% endif %}
+                        {% if p.links %}
+                        <p class="project-links">
+                            {% for label, url in p.links %}
+                            <a class="project-link {% if loop.first %}primary{% endif %}" href="{{ url }}"
+                               {% if url.startswith("http") %}target="_blank" rel="noopener noreferrer"{% endif %}
+                               aria-label="{{ p.title }} {{ label }}">{{ label }} {{ "↗" if url.startswith("http") else "→" }}</a>
+                            {% endfor %}
+                        </p>
+                        {% endif %}
                     </div>
-                {% if live %}</a>{% else %}</article>{% endif %}
+                </article>
                 {% endfor %}
             </div>
 
@@ -213,16 +211,16 @@
                 <article class="strength">
                     <button type="button" class="strength-toggle" aria-expanded="false" aria-controls="s2">
                         <span class="strength-name">문제 해결력</span>
-                        <span class="strength-sum">검증 오류 원인 분석 · 회귀 테스트 139개 통과</span>
+                        <span class="strength-sum">배포 후 발견한 기록 저장 오류의 원인을 찾아 해결</span>
                         <span class="strength-hint">경험 및 근거 <i aria-hidden="true">＋</i></span>
                     </button>
                     <div class="strength-detail" id="s2" hidden>
                         <dl class="star">
-                            <div><dt>상황</dt><dd>TRUST OPS 프로젝트의 검증 과정에서 오류가 발생했습니다.</dd></div>
-                            <div><dt>행동</dt><dd>오류의 원인을 분석하고, 원인이 된 의존성 문제를 해결했습니다.</dd></div>
-                            <div><dt>결과</dt><dd>회귀 테스트 139개를 모두 통과했습니다.</dd></div>
+                            <div><dt>상황</dt><dd>Plan-Do-See 다이어리를 배포한 뒤, 한국어 브라우저에서 실행 기록을 저장하면 "시작 시각과 끝난 시각을 적어 주세요"라는 오류가 나며 저장되지 않았습니다.</dd></div>
+                            <div><dt>행동</dt><dd>원인을 추적해 보니 브라우저의 시각 입력 칸이 한국어에서는 '오전/오후'부터 골라야 해서, 숫자만 입력하면 값이 비어 있었습니다. 입력 칸을 글자 칸으로 바꾸고 9:30 · 0930 · 오후 9:30 같은 형식을 모두 시각으로 읽도록 고쳤습니다.</dd></div>
+                            <div><dt>결과</dt><dd>어떤 형식으로 입력해도 기록이 저장되고, 오늘 기록은 시작·끝 시각이 미리 채워져 입력이 더 빨라졌습니다.</dd></div>
                         </dl>
-                        <p class="strength-evi">근거 · <a class="link" href="#portfolio">TRUST OPS 프로젝트 →</a></p>
+                        <p class="strength-evi">근거 · <a class="link" href="https://github.com/seongeun-j/Plan-Do-See/commit/af94d741b45a1c9840224c7a24053c9ee82ecd68" target="_blank" rel="noopener noreferrer">수정 커밋 af94d74 ↗</a></p>
                     </div>
                 </article>
 
@@ -282,12 +280,13 @@
                         </li>
                         <li>
                             <p class="t-date">졸업</p>
-                            <p class="t-title">대림대학교 유아교육과</p>
-                            <p>3년제 전문학사 · 졸업작품에서 아두이노 활용</p>
+                            <p class="t-title">유아교육 전공 (전문학사)</p>
+                            <p>졸업작품에서 아두이노를 활용하며 코딩을 처음 접함</p>
                         </li>
                     </ol>
                 </div>
 
+                <div class="side-stack">
                 <div class="info-card">
                     <h3>자격증</h3>
                     <ul class="cert-list">
@@ -296,18 +295,61 @@
                         <li><span>정보기기운용기능사</span><span class="badge badge-green">취득</span></li>
                     </ul>
                 </div>
+
+                <div class="info-card">
+                    <h3>학습 기록 바로가기</h3>
+                    <p class="card-note">배운 내용과 실습 과정을 날마다 정리하고 있습니다.</p>
+                    <ul class="record-list">
+                        <li><a href="{{ links.notion_network }}" target="_blank" rel="noopener noreferrer"><strong>네트워크 · 보안</strong><span>SKT ALEPH 학습 기록 (Notion)</span><em aria-hidden="true">↗</em></a></li>
+                        <li><a href="{{ links.notion_data }}" target="_blank" rel="noopener noreferrer"><strong>데이터 · Python</strong><span>공공데이터 · 머신러닝 기록 (Notion)</span><em aria-hidden="true">↗</em></a></li>
+                        <li><a href="{{ links.github }}" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>프로젝트 소스와 커밋 기록</span><em aria-hidden="true">↗</em></a></li>
+                    </ul>
+                </div>
+                </div>
             </div>
 
             <h3 class="skills-title">기술 및 도구</h3>
-            <p class="skills-note">숙련도 점수 대신 실제로 다뤄 본 범위를 적었습니다.</p>
-            <div class="skill-grid">
-                <div class="skill-card"><h4>Network</h4><ul class="tags"><li>TCP/IP</li><li>OSI 7 Layer</li><li>IP</li><li>Subnetting</li></ul><p class="skill-level">이론 학습</p></div>
-                <div class="skill-card"><h4>Infrastructure</h4><ul class="tags"><li>Linux</li><li>Ubuntu</li><li>Rocky Linux</li><li>VMware</li><li>Docker</li></ul></div>
-                <div class="skill-card"><h4>Database</h4><ul class="tags"><li>MySQL</li><li>SQLite</li><li>SQL</li><li>ERD</li></ul></div>
-                <div class="skill-card"><h4>Development</h4><ul class="tags"><li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Flask</li></ul></div>
-                <div class="skill-card"><h4>Data &amp; ML</h4><ul class="tags"><li>Pandas</li><li>Matplotlib</li><li>Scikit-learn</li><li>Selenium</li><li>REST API</li></ul></div>
-                <div class="skill-card"><h4>Security</h4><ul class="tags"><li>Wazuh</li><li>Shuffle</li><li>Zero Trust</li></ul></div>
-                <div class="skill-card"><h4>Collaboration</h4><ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Jupyter</li><li>Notion</li></ul></div>
+            <p class="skills-note">
+                숙련도 점수 대신 어디까지 해 봤는지를 적었습니다.
+                <span class="stage-legend">
+                    <span class="badge badge-gold">학습</span> 개념을 배움
+                    <span class="badge badge-blue">실습</span> 직접 설정·실행해 봄
+                    <span class="badge badge-green">결과물 적용</span> 만든 결과물에 사용함
+                </span>
+            </p>
+            <ul class="skill-rows">
+                <li>
+                    <div class="skill-head"><strong>Linux</strong><span class="badge badge-blue">실습</span></div>
+                    <p class="skill-did">VMware에 Rocky Linux · Ubuntu를 설치하고 명령어, 파일, 사용자 · 권한 관리를 실습</p>
+                    <p class="skill-evi">근거 · 리눅스마스터 2급 취득</p>
+                </li>
+                <li>
+                    <div class="skill-head"><strong>Network</strong><span class="badge badge-blue">실습</span></div>
+                    <p class="skill-did">OSI 7계층 · TCP/IP · 서브넷을 학습하고 VLAN · Trunk를 직접 설정</p>
+                    <p class="skill-evi">근거 · 네트워크관리사 2급 취득</p>
+                </li>
+                <li>
+                    <div class="skill-head"><strong>Security</strong><span class="badge badge-gold">학습</span></div>
+                    <p class="skill-did">Zero Trust, 접근 통제, 보안 관제 자동화 개념을 학습 중</p>
+                    <p class="skill-evi">근거 · SKT ALEPH 과정 진행 중</p>
+                </li>
+                <li>
+                    <div class="skill-head"><strong>Python · 데이터</strong><span class="badge badge-blue">실습</span></div>
+                    <p class="skill-did">pandas로 데이터를 정제 · 시각화하고, PyMySQL로 MySQL과 연동</p>
+                    <p class="skill-evi">근거 · 공공데이터 · 머신러닝 과정 학습 기록</p>
+                </li>
+                <li>
+                    <div class="skill-head"><strong>DB · SQL</strong><span class="badge badge-green">결과물 적용</span></div>
+                    <p class="skill-did">테이블 설계와 JOIN · CRUD 쿼리, 팀 프로젝트의 ERD 작성</p>
+                    <p class="skill-evi">근거 · Plan-Do-See 다이어리 PostgreSQL 설계, SEOUL GUARDIANS DB 설계</p>
+                </li>
+                <li>
+                    <div class="skill-head"><strong>Web</strong><span class="badge badge-green">결과물 적용</span></div>
+                    <p class="skill-did">HTML · CSS · JavaScript로 화면을 만들고 Flask · Express 서버에 연결해 배포</p>
+                    <p class="skill-evi">근거 · 이 사이트, 수상한 낚시터, Plan-Do-See 다이어리</p>
+                </li>
+            </ul>
+            <p class="tools-line"><strong>사용 도구</strong> Git · GitHub · VS Code · Jupyter · Notion · Render</p>
             </div>
         </div>
     </section>
@@ -331,6 +373,7 @@
                     <h3>공개하지 않는 정보</h3>
                     <ul>
                         <li>휴대전화 번호와 상세 주소</li>
+                        <li>학교 이름</li>
                         <li>생년월일과 자격증 번호</li>
                         <li>금융·계정 정보, 비밀번호·토큰·API 키</li>
                         <li>지원 기업 목록, 희망 연봉, 팀 내부 자료</li>
