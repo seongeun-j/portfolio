@@ -1,4 +1,5 @@
-from flask import Flask, render_template, abort, request
+from flask import Flask, render_template, abort, request, redirect, send_from_directory
+import os
 import random
 from pathlib import Path
 
@@ -22,26 +23,35 @@ LINKS = {
 }
 
 # 첫 화면 'Selected Projects' 3개
-# 링크가 확정되지 않은 프로젝트는 url을 비워 두면 '준비 중'으로 표시됩니다. (허위 링크 금지)
+#   image: 카드 썸네일 (없으면 icon 그림), links: 카드 아래 버튼 [(이름, 주소)]
+#   링크가 확정되지 않은 프로젝트는 links를 비워 두면 '진행 중'으로 표시됩니다. (허위 링크 금지)
 FEATURED = [
     {"title": "SEOUL GUARDIANS", "category": "팀 프로젝트 · 6인",
      "summary": "프로야구 구단 통합 운영 시스템",
-     "role": "PM · DB 설계", "highlight": "",
-     "url": "", "status": "wip", "icon": "arch"},
-    {"title": "TRUST OPS", "category": "데이터 · 개발",
-     "summary": "검증 과정의 오류 원인을 분석하고 해결한 프로젝트",
-     "role": "", "highlight": "회귀 테스트 139개 통과",
-     "url": "", "status": "wip", "icon": "chart"},
-    {"title": "DOTO", "category": "팀 프로젝트",
-     "summary": "팀원들과 함께 만든 다이어리 서비스",
-     "role": "", "highlight": "",
-     "url": "", "status": "wip", "icon": "diary"},
+     "chips": ["역할 · PM · DB 설계"], "stack": "",
+     "image": "", "image_alt": "", "icon": "arch",
+     "status": "wip", "links": []},
+    {"title": "수상한 낚시터", "category": "개인 프로젝트 · 브라우저 게임",
+     "summary": "물고기를 강화하고 팔아 도감을 채우는 웹 게임",
+     "chips": ["진행 상황 자동 저장"], "stack": "HTML · CSS · JavaScript",
+     "image": "/static/images/projects/fishing-game.jpg",
+     "image_alt": "수상한 낚시터 게임 화면: 멸치 강화 단계, 도감·어망·상점 버튼",
+     "icon": "chart", "status": "live",
+     "links": [("플레이하기", "/projects/fishing/"),
+               ("GitHub", "https://github.com/seongeun-j/fishing-game")]},
+    {"title": "Plan-Do-See 다이어리", "category": "개인 프로젝트 · 웹 서비스",
+     "summary": "계획 · 실행 · 돌아보기를 서버 DB에 기록하는 다이어리",
+     "chips": ["로그인 · 사용자별 접근 제어"], "stack": "Node.js · Express · PostgreSQL",
+     "image": "/static/images/projects/plan-do-see.jpg",
+     "image_alt": "Plan-Do-See 다이어리의 오늘 화면: 주간 날짜, 요약 카드, 오늘 할 일 목록",
+     "icon": "diary", "status": "live",
+     "links": [("GitHub", "https://github.com/seongeun-j/Plan-Do-See")]},
 ]
 
 # '전체 프로젝트 보기'를 누르면 펼쳐지는 목록
 ARCHIVE = [
+    {"title": "TRUST OPS", "stack": "데이터 · 개발 · 회귀 테스트 139개 통과", "url": "", "status": "wip"},
     {"title": "TECH STUDIO", "stack": "웹 개발 · 제출 완료", "url": "", "status": "wip"},
-    {"title": "브라우저 낚시 게임", "stack": "웹 · 사용자 경험 · 완료", "url": "", "status": "wip"},
     {"title": "Linux · Docker / Zero Trust", "stack": "인프라 · 자동화 실습", "url": "", "status": "wip"},
     {"title": "공공데이터 · 머신러닝", "stack": "데이터 수집 · 분석 · 시각화", "url": "", "status": "wip"},
     {"title": "미니어처 마을", "stack": "콘텐츠 · 디자인", "url": "", "status": "wip"},
@@ -54,6 +64,18 @@ ARCHIVE = [
     {"title": "다크소울", "stack": "HTML · CSS · 게임 소개", "url": "/practice/souls", "status": "live"},
     {"title": "성심당", "stack": "HTML · CSS · 베이커리", "url": "/practice/bakery", "status": "live"},
 ]
+
+
+# 낚시 게임: 저장소의 게임 파일을 그대로 제공 (static/projects/fishing)
+@app.route("/projects/fishing")
+def fishing_redirect():
+    return redirect("/projects/fishing/", code=301)
+
+
+@app.route("/projects/fishing/")
+@app.route("/projects/fishing/<path:filename>")
+def fishing_game(filename="index.html"):
+    return send_from_directory(os.path.join(app.static_folder, "projects", "fishing"), filename)
 
 
 # 메인 화면

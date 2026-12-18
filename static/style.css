@@ -243,7 +243,7 @@ h1, h2, h3 { color: var(--text); line-height: 1.25; }
 }
 a.project-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(29, 43, 79, .12); }
 
-.project-thumb { height: 112px; display: grid; place-items: center; }
+.project-thumb { aspect-ratio: 12 / 5; display: grid; place-items: center; overflow: hidden; }
 .thumb-arch { background: var(--thumb-1); }
 .thumb-chart { background: var(--thumb-2); }
 .thumb-grid, .thumb-lock, .thumb-diary { background: var(--thumb-3); }
@@ -257,6 +257,7 @@ body.dark .project-thumb svg rect { fill: rgba(255, 255, 255, .05); }
 .project-cat { font-size: 13px; color: var(--muted); font-weight: 600; }
 .project-body h3 { font-size: 18px; font-weight: 800; letter-spacing: .03em; }
 .project-summary { font-size: 14.5px; }
+.project-stack { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .project-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .chip { font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
 .chip-ok { color: var(--ok); background: var(--ok-soft); }
@@ -344,12 +345,44 @@ body.dark .project-thumb svg rect { fill: rgba(255, 255, 255, .05); }
 
 .skills-title { font-size: 20px; margin-top: 32px; }
 .skills-note { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-.skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
-.skill-card h4 { font-size: 15px; color: var(--text); margin-bottom: 8px; }
-.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.tags li { font-size: 13px; color: var(--subtext); background: var(--tint); border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; }
-.skill-level { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.stage-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; color: var(--subtext); }
+.stage-legend .badge { margin-left: 6px; }
+.stage-legend .badge:first-child { margin-left: 0; }
+.skill-rows { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.skill-rows li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
+.skill-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.skill-head strong { color: var(--text); font-size: 16px; }
+.skill-did { font-size: 14.5px; color: var(--subtext); }
+.skill-evi { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.tools-line { margin-top: 14px; font-size: 14px; color: var(--subtext); }
+.tools-line strong { color: var(--text); margin-right: 8px; }
+
+/* 경력 오른쪽 칸: 자격증 + 학습 기록 */
+.side-stack { display: flex; flex-direction: column; gap: 18px; }
+.card-note { font-size: 14px; color: var(--muted); margin: -6px 0 6px; }
+.record-list { list-style: none; }
+.record-list a {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px;
+    padding: 10px 6px; border-bottom: 1px solid var(--border); border-radius: 4px;
+}
+.record-list li:last-child a { border-bottom: 0; }
+.record-list a:hover { background: var(--tint); }
+.record-list strong { color: var(--text); }
+.record-list span { grid-row: 2; font-size: 13px; color: var(--muted); }
+.record-list em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; color: var(--accent); font-weight: 700; }
+
+/* 프로젝트 카드: 실제 화면 + 버튼 */
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.project-thumb:has(img) { background: var(--tint); border-bottom: 1px solid var(--border); }
+.chip-plain { color: var(--subtext); background: var(--tint); border: 1px solid var(--border); }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+.project-link {
+    font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 4px;
+    border: 1px solid var(--border); color: var(--accent);
+}
+.project-link.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+body.dark .project-link.primary { color: #0D1726; }
+.project-link:hover { filter: brightness(1.08); text-decoration: underline; }
 
 /* ==========================================================
    05 공개 원칙
@@ -381,18 +414,21 @@ body.dark .project-thumb svg rect { fill: rgba(255, 255, 255, .05); }
 ========================================================== */
 
 @media (max-height: 800px) and (min-width: 901px) {
-    .hero-inner { padding-top: 22px; padding-bottom: 22px; }
-    .hero h1 { font-size: 38px; margin: 4px 0 4px; }
+    .hero-inner { padding-top: 18px; padding-bottom: 18px; }
+    .hero h1 { font-size: 36px; margin: 2px 0 2px; }
+    .project-thumb { aspect-ratio: 3 / 1; }
+    .project-body { gap: 2px; }
+    .project-links { padding-top: 8px; }
+    .project-link { padding: 4px 12px; }
     .hero-lead { font-size: 18px; }
     .hero-desc { font-size: 14px; margin-top: 4px; }
     .hero-purpose { font-size: 13.5px; margin-top: 8px; }
     .hero-actions { margin-top: 12px; }
     .btn { padding: 7px 18px; }
     .hero-side { height: 200px; }
-    #portfolio { padding-top: 20px; }
+    #portfolio { padding-top: 16px; }
     .section-head { margin-bottom: 10px; }
     .section-head h2 { font-size: 28px; }
-    .project-thumb { height: 80px; }
     .project-thumb svg { height: 64px; }
     .project-body { padding: 10px 16px 12px; }
 }
@@ -401,7 +437,6 @@ body.dark .project-thumb svg rect { fill: rgba(255, 255, 255, .05); }
     :root { --wrap: 1240px; }
     .hero h1 { font-size: 52px; }
     .hero-inner { padding-top: 48px; padding-bottom: 48px; }
-    .project-thumb { height: 140px; }
 }
 
 /* ==========================================================
@@ -429,7 +464,7 @@ body.dark .project-thumb svg rect { fill: rgba(255, 255, 255, .05); }
     .hero-inner { grid-template-columns: 1fr; }
     .hero-side { display: none; }
     .hero h1 { font-size: 34px; }
-    .project-grid, .strength-grid, .career-grid, .skill-grid { grid-template-columns: 1fr; }
+    .project-grid, .strength-grid, .career-grid, .skill-rows { grid-template-columns: 1fr; }
     .about-grid, .privacy-grid, .archive-list { grid-template-columns: 1fr; }
     .hero h1 span { display: block; margin: 2px 0 0; }
     .section h2 { font-size: 28px; }
@@ -443,5 +478,5 @@ body.dark .project-thumb svg rect { fill: rgba(255, 255, 255, .05); }
 }
 
 @media (min-width: 901px) and (max-width: 1100px) {
-    .project-grid, .skill-grid, .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .project-grid, .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
