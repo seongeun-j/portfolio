@@ -322,7 +322,7 @@ body.dark .project-thumb svg rect { fill: rgba(255, 255, 255, .05); }
    04 CAREER & SKILLS
 ========================================================== */
 
-.career-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; margin-top: 20px; align-items: start; }
+.career-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; margin-top: 20px; align-items: stretch; }
 .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 20px 22px; }
 .info-card h3 { font-size: 18px; margin-bottom: 12px; }
 
