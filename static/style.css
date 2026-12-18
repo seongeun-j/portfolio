@@ -161,14 +161,10 @@ h1, h2, h3 { color: var(--text); line-height: 1.25; }
     margin: 8px 0 6px;
 }
 .hero h1 span { color: #BFD3F5; font-size: .6em; font-weight: 700; letter-spacing: .02em; margin-left: 6px; }
-.hero-lead { color: #FFFFFF; font-size: 20px; font-weight: 600; }
-.hero-desc { color: var(--navy-sub); font-size: 15px; margin-top: 6px; max-width: 660px; }
-.hero-purpose {
-    color: var(--navy-sub); font-size: 14px; margin-top: 10px; max-width: 660px;
-    padding-left: 12px; border-left: 2px solid var(--navy-line);
-}
+.hero-lead { color: #FFFFFF; font-size: 22px; font-weight: 700; margin-top: 2px; }
+.hero-desc { color: var(--navy-sub); font-size: 16.5px; line-height: 1.7; margin-top: 10px; max-width: 640px; }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .btn {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 9px 20px; border-radius: 4px; font-weight: 600; font-size: 15px;
@@ -388,6 +384,8 @@ body.dark .project-link.primary { color: #0D1726; }
    05 공개 원칙
 ========================================================== */
 
+.page-purpose { font-size: 15px; color: var(--subtext); margin: 4px 0 4px; }
+.page-purpose strong { color: var(--accent); margin-right: 8px; }
 .privacy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
 .privacy-card { border: 1px solid var(--border); border-radius: 4px; padding: 16px 20px; }
 .privacy-card.public { border-top: 3px solid var(--ok); }
@@ -420,10 +418,9 @@ body.dark .project-link.primary { color: #0D1726; }
     .project-body { gap: 2px; }
     .project-links { padding-top: 8px; }
     .project-link { padding: 4px 12px; }
-    .hero-lead { font-size: 18px; }
-    .hero-desc { font-size: 14px; margin-top: 4px; }
-    .hero-purpose { font-size: 13.5px; margin-top: 8px; }
-    .hero-actions { margin-top: 12px; }
+    .hero-lead { font-size: 20px; }
+    .hero-desc { font-size: 15.5px; margin-top: 8px; }
+    .hero-actions { margin-top: 18px; }
     .btn { padding: 7px 18px; }
     .hero-side { height: 200px; }
     #portfolio { padding-top: 16px; }
