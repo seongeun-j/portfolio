@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>비공개 영역 | SEONGEUN J.</title>
+    <link rel="preload" href="/static/fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/passkey.js" defer></script>
+</head>
+<body class="auth-body">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="/" class="logo">SEONGEUN J.</a>
+        <div class="private-user">
+            <span class="lock-badge">🔒 비공개</span>
+            <span><b>{{ user.username }}</b> 님</span>
+            <button type="button" class="btn btn-outline" id="logout-btn">로그아웃</button>
+        </div>
+    </div>
+</header>
+
+<main id="main" class="private-main">
+    <div class="boundary" role="note">
+        <span>여기부터 <b>비공개 영역</b>입니다. 패스키로 로그인한 본인에게만 서버가 내용을 보내며, 공개 소개 페이지에는 포함되지 않습니다.</span>
+        <a href="/" class="text-btn">공개 페이지로 →</a>
+    </div>
+
+    <section class="private-section" aria-labelledby="memo-title">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">PRIVATE · MEMO</p>
+                <h1 id="memo-title">나만 보는 메모</h1>
+            </div>
+            <p class="count-note"><span id="item-count">{{ items|length }}</span>개</p>
+        </div>
+        <p class="private-help">모두 직접 만든 가상의 내용이며, 실제 개인정보는 넣지 않습니다.</p>
+
+        <ul class="memo-list" id="memo-list">
+            {% for it in items %}
+            <li class="memo" data-id="{{ it.id }}">
+                <h2>{{ it.title }}</h2>
+                <p>{{ it.body }}</p>
+                <div class="memo-foot">
+                    <span>{{ it.created_at.strftime('%Y.%m.%d') }}</span>
+                    <button type="button" class="link-btn memo-del" data-id="{{ it.id }}" aria-label="{{ it.title }} 삭제">삭제</button>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <form id="memo-form" class="memo-form">
+            <h2>메모 추가</h2>
+            <label for="memo-title-input">제목</label>
+            <input id="memo-title-input" name="title" maxlength="60" required>
+            <label for="memo-body-input">내용</label>
+            <textarea id="memo-body-input" name="body" maxlength="500" rows="3" required></textarea>
+            <button type="submit" class="btn btn-primary">추가</button>
+        </form>
+    </section>
+
+    <section class="private-section" aria-labelledby="keys-title">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">PASSKEYS</p>
+                <h2 id="keys-title">등록된 패스키</h2>
+            </div>
+            <p class="count-note"><span id="key-count">{{ passkeys|length }}</span>개</p>
+        </div>
+        <p class="private-help">
+            패스키가 하나뿐이면 그 기기나 저장소를 잃었을 때 들어올 수 없습니다. 다른 기기·보안 키·비밀번호 관리자에 하나 더 등록해 두세요.
+            <b>마지막 남은 패스키는 삭제할 수 없습니다.</b>
+        </p>
+
+        <table class="key-table">
+            <thead><tr><th scope="col">이름</th><th scope="col">등록한 날짜</th><th scope="col">마지막 사용</th><th scope="col"><span class="sr-only">관리</span></th></tr></thead>
+            <tbody id="key-rows">
+            {% for k in passkeys %}
+            <tr data-id="{{ k.id }}">
+                <td><b>{{ k.name }}</b></td>
+                <td>{{ k.created_at[:10]|replace('-', '.') }}</td>
+                <td>{{ (k.last_used_at[:10]|replace('-', '.')) if k.last_used_at else '—' }}</td>
+                <td><button type="button" class="link-btn key-del" data-id="{{ k.id }}" aria-label="{{ k.name }} 삭제">삭제</button></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <form id="add-key-form" class="add-key">
+            <label for="new-key-name">새 패스키 이름</label>
+            <div class="add-key-row">
+                <input id="new-key-name" maxlength="40" placeholder="예: 휴대폰 · 보안 키">
+                <button type="submit" class="btn btn-primary">패스키 추가</button>
+            </div>
+        </form>
+    </section>
+
+    <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
