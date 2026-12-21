@@ -29,7 +29,7 @@
                     <p class="login-lead">비공개 영역은 비밀번호 없이 <strong>패스키</strong>로만 열립니다.</p>
 
                     <button type="button" class="btn btn-primary btn-block btn-tall" id="login-btn">
-                        <span aria-hidden="true">🔑</span> 패스키로 로그인
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg> 패스키로 로그인
                     </button>
                     <p class="login-hint">이 기기의 지문·얼굴 인식, 화면 잠금, 또는 비밀번호 관리자에 저장된 패스키를 씁니다.</p>
 
@@ -67,23 +67,26 @@
 
         <!-- 오른쪽: 안내 패널 (오른쪽 위가 둥글게 파인 모양) -->
         <aside class="login-panel" aria-label="패스키 안내">
-            <span class="panel-notch" aria-hidden="true"><span class="notch-badge">✦</span></span>
+            <span class="panel-notch" aria-hidden="true"><span class="notch-badge"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span></span>
 
-            <h2 class="panel-title">비밀번호 없이,<br>패스키로.</h2>
+            <p class="panel-kicker">// passkey auth flow</p>
+            <h2 class="panel-title">비밀번호 없이, <br>패스키로.</h2>
 
             <ol class="panel-steps">
-                <li><span class="step-no">01</span><span>가입할 때 기기가 <b>공개키·개인키 한 쌍</b>을 만듭니다.</span></li>
-                <li><span class="step-no">02</span><span>서버에는 <b>공개키와 자격 증명 ID</b>만 저장됩니다.</span></li>
-                <li><span class="step-no">03</span><span>로그인마다 서버가 <b>새 일회용 챌린지</b>를 보냅니다.</span></li>
-                <li><span class="step-no">04</span><span>기기가 서명하고, 서버가 확인한 뒤에만 열립니다.</span></li>
+                <li><span class="step-no">01</span><span class="step-text">가입할 때 기기가 <b>공개키·개인키 한 쌍</b>을 만듭니다.</span><code class="step-tag">register</code></li>
+                <li><span class="step-no">02</span><span class="step-text">서버에는 <b>공개키와 자격 증명 ID</b>만 저장됩니다.</span><code class="step-tag">store</code></li>
+                <li><span class="step-no">03</span><span class="step-text">로그인마다 서버가 <b>새 일회용 챌린지</b>를 보냅니다.</span><code class="step-tag">challenge</code></li>
+                <li><span class="step-no">04</span><span class="step-text">기기가 서명하고, 서버가 확인한 뒤에만 열립니다.</span><code class="step-tag">verify</code></li>
             </ol>
 
             <div class="panel-card">
                 <p class="panel-card-title">개인키는 기기 밖으로 나오지 않아요</p>
                 <p class="panel-card-text">서버가 털려도 비밀번호처럼 재사용할 수 있는 값이 남지 않습니다.</p>
-                <ul class="panel-chips" aria-label="사용 기술">
-                    <li>WebAuthn</li><li>FIDO2</li><li>서버 세션</li>
-                </ul>
+                <dl class="panel-spec">
+                    <div><dt>protocol</dt><dd>WebAuthn · FIDO2</dd></div>
+                    <div><dt>challenge</dt><dd>1회용 · 5분</dd></div>
+                    <div><dt>session</dt><dd>HttpOnly 쿠키</dd></div>
+                </dl>
             </div>
         </aside>
     </div>
