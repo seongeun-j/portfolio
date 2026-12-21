@@ -133,7 +133,7 @@ async def api(ctx, method, path, data=None, cookie=None, label=None, extra_heade
 
 async def ui_signup(page, username, keyname):
     await page.goto(BASE + "/login")
-    await page.click("#signup summary")
+    await page.click("#show-signup")
     await page.fill("#su-username", username)
     await page.fill("#su-keyname", keyname)
     await page.click("#signup-form button[type=submit]")
@@ -200,7 +200,7 @@ async def main():
         await pageX.evaluate("""() => { const o = navigator.credentials.create.bind(navigator.credentials);
             navigator.credentials.create = (args) => o({...args, signal: AbortSignal.timeout(1500)})
               .catch(e => { throw new DOMException('cancelled', 'NotAllowedError'); }); }""")
-        await pageX.click("#signup summary")
+        await pageX.click("#show-signup")
         await pageX.fill("#su-username", f"cancel_{STAMP}")
         await pageX.click("#signup-form button[type=submit]")
         await pageX.wait_for_timeout(3000)

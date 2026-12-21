@@ -99,6 +99,24 @@
         return true;
     }
 
+    // ---------- 로그인 ↔ 가입 화면 전환 ----------
+    const viewLogin = document.getElementById("view-login");
+    const viewSignup = document.getElementById("view-signup");
+    function showView(which) {
+        if (!viewLogin || !viewSignup) return;
+        const signup = which === "signup";
+        viewLogin.hidden = signup;
+        viewSignup.hidden = !signup;
+        say("");
+        const focusEl = signup ? document.getElementById("su-username") : document.getElementById("login-btn");
+        if (focusEl) focusEl.focus();
+    }
+    const showSignup = document.getElementById("show-signup");
+    const showLogin = document.getElementById("show-login");
+    if (showSignup) showSignup.addEventListener("click", () => showView("signup"));
+    if (showLogin) showLogin.addEventListener("click", () => showView("login"));
+    if (location.hash === "#signup") showView("signup");
+
     // ---------- 로그인 화면 ----------
     const loginBtn = document.getElementById("login-btn");
     if (loginBtn) {
