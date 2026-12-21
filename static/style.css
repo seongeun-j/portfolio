@@ -559,109 +559,100 @@ body.dark .btn-primary { color: #0D1726; }
     box-shadow: 0 6px 18px rgba(20, 45, 78, .15); padding: 10px 18px; margin: 0;
 }
 
-/* ---------- 로그인 화면 v4 : 어두운 무대 + 내려오는 불빛 (사이트 다크 팔레트) ---------- */
-.auth-body:has(.lx-stage) { background: #0B111B; }
-.lx-stage {
-    --ink: #E8EEF5; --ink-2: #C2CFE0; --ink-3: #A5B4C7; --glow: #79A9E5;
-    position: relative; min-height: 100vh; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    padding: 72px 24px 40px; color: var(--ink);
-    background: linear-gradient(180deg, #151D2A 0%, #0B111B 100%);
+/* ---------- 로그인 화면 v5 : 흰 카드 + 이미지 패널 (오른쪽 아래 홈에 화살표) ---------- */
+.auth-body:has(.lg-page) { background: #BFD3F5; }
+.lg-page {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 40px 24px; background: #BFD3F5;
 }
-.lx-frame {
-    position: relative; width: 100%; max-width: 1080px;
-    background: linear-gradient(180deg, #1D2838 0%, #17212F 60%, #141C28 100%);
-    border: 1px solid rgba(255, 255, 255, .06);
-    box-shadow: 0 40px 90px rgba(0, 0, 0, .45);
+.lg-card {
+    --notch-w: 188px; --notch-h: 74px; --r: 14px;
+    width: 100%; max-width: 1080px; min-height: 640px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px;
+    background: #FFFFFF; border-radius: 40px; padding: 34px;
+    box-shadow: 0 30px 60px rgba(20, 45, 78, .18);
 }
-.lx-top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 26px 34px; }
-.lx-logo { font-size: 22px; font-weight: 800; letter-spacing: .04em; color: var(--ink); }
-.lx-logo span { color: var(--glow); }
-.lx-nav { display: flex; gap: 30px; align-items: center; }
-.lx-nav a { font-size: 12px; font-weight: 700; letter-spacing: .22em; color: var(--ink-2); }
-.lx-nav a:hover { color: #FFFFFF; }
-.lx-nav .lx-back { letter-spacing: 0; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-
-/* 불빛 */
-.lx-lamp { position: absolute; z-index: 2; left: 50%; top: 0; transform: translateX(-50%); width: 0; pointer-events: none; }
-.lx-cord { position: absolute; left: -1.5px; top: 0; width: 3px; height: 150px; background: #05080D; }
-.lx-cap { position: absolute; left: -15px; top: 148px; width: 30px; height: 26px; border-radius: 6px 6px 3px 3px; background: linear-gradient(90deg, #0A0E14, #2A3442 45%, #0A0E14); }
-.lx-light {
-    position: absolute; left: -32px; top: 168px; width: 64px; height: 64px; border-radius: 50%;
-    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EAF2FC 45%, #BFD3F5 70%, #79A9E5 100%);
-    box-shadow: 0 0 40px 12px rgba(191, 211, 245, .55), 0 0 140px 60px rgba(121, 169, 229, .22), 0 0 320px 150px rgba(121, 169, 229, .08);
-    transition: box-shadow .6s ease, filter .6s ease;
+.lg-form-side { display: flex; flex-direction: column; padding: 8px 30px 8px 46px; }
+.lg-back { align-self: flex-start; font-size: 14px; color: #556275; text-decoration: underline; text-underline-offset: 3px; }
+.lg-back:hover { color: #3568A0; }
+.lg-view { margin: auto 0; padding: 32px 0 8px; max-width: 400px; width: 100%; }
+.lg-title { font-size: 32px; font-weight: 800; letter-spacing: -.02em; color: #0F1B2D; }
+.lg-lead { margin-top: 8px; font-size: 15px; color: #556275; }
+.lg-btn {
+    width: 100%; margin-top: 30px; padding: 15px 20px; cursor: pointer;
+    font: inherit; font-size: 15.5px; font-weight: 700; color: #FFFFFF;
+    background: linear-gradient(180deg, #1E3A5F 0%, #0D1726 100%); border: 0; border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(13, 23, 38, .25);
 }
-.lx-stage[data-state="error"] .lx-light { filter: saturate(.6) brightness(.85); }
-.lx-stage[data-state="ok"] .lx-light { box-shadow: 0 0 60px 20px rgba(220, 235, 255, .8), 0 0 200px 90px rgba(121, 169, 229, .35), 0 0 420px 200px rgba(121, 169, 229, .14); }
-
-.lx-hero { position: relative; z-index: 1; text-align: center; padding: 150px 24px 56px; }
-.lx-ghost {
-    position: absolute; left: 50%; top: 92px; transform: translateX(-50%); z-index: -1;
-    font-size: 150px; font-weight: 800; letter-spacing: .32em; line-height: 1; white-space: nowrap; margin-right: -.32em;
-    background: linear-gradient(180deg, rgba(232, 238, 245, .07), rgba(232, 238, 245, 0) 85%);
-    -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none;
+.lg-btn:hover { background: linear-gradient(180deg, #24466F 0%, #142D4E 100%); }
+.lg-btn:disabled { opacity: .6; cursor: progress; }
+.lg-or { display: flex; align-items: center; gap: 12px; margin: 28px 0 16px; font-size: 13.5px; color: #556275; }
+.lg-or::before, .lg-or::after { content: ""; flex: 1; height: 1px; background: #D8DFE8; }
+.lg-btn-line {
+    width: 100%; padding: 13px 20px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: #142D4E;
+    background: #FFFFFF; border: 1px solid #B9C4D2; border-radius: 10px;
 }
-.lx-title { font-size: 46px; font-weight: 800; letter-spacing: .32em; margin-right: -.32em; color: #FFFFFF; line-height: 1.15; }
-.lx-sub { margin-top: 22px; font-size: 13px; letter-spacing: .55em; margin-right: -.55em; color: var(--ink-3); }
-.lx-lead { margin-top: 26px; color: var(--ink-2); font-size: 15.5px; }
-.lx-btn {
-    margin-top: 28px; min-width: 260px; padding: 15px 28px; cursor: pointer;
-    font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .06em;
-    color: #0D1726; background: var(--ink); border: 1px solid var(--ink); border-radius: 2px;
-    transition: background .2s, box-shadow .2s;
+.lg-btn-line:hover { border-color: #3568A0; color: #3568A0; }
+.lg-form { display: flex; flex-direction: column; margin-top: 24px; }
+.lg-form label { font-size: 14px; font-weight: 600; color: #0F1B2D; margin: 14px 0 6px; }
+.lg-form label:first-child { margin-top: 0; }
+.lg-form label span { font-weight: 500; color: #556275; }
+.lg-form input {
+    font: inherit; font-size: 15px; color: #0F1B2D; padding: 13px 14px;
+    border: 1px solid #B9C4D2; border-radius: 10px; background: #FFFFFF;
 }
-.lx-btn:hover { background: #FFFFFF; box-shadow: 0 0 30px rgba(191, 211, 245, .35); }
-.lx-btn:disabled { opacity: .6; cursor: progress; }
-.lx-btn:focus-visible, .lx-link:focus-visible, .lx-nav a:focus-visible, .lx-logo:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
-.lx-switch { margin-top: 18px; font-size: 14px; color: var(--ink-3); }
-.lx-link { font: inherit; font-weight: 700; color: var(--ink); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; padding: 2px; }
-.lx-link:hover { color: #FFFFFF; }
-.lx-status { margin-top: 14px; font-size: 14px; min-height: 1.5em; color: var(--ink-2); }
-.lx-status[data-kind="error"] { color: #FFB4AE; }
-.lx-status[data-kind="ok"] { color: #9FE3BF; }
+.lg-form input::placeholder { color: #7A8799; }
+.lg-form input:focus { outline: 2px solid #3568A0; outline-offset: 0; border-color: #3568A0; }
+.lg-help { margin-top: 6px; font-size: 12.5px; color: #556275; }
+.lg-form .lg-btn { margin-top: 24px; }
+.lg-status { margin-top: 16px; min-height: 1.5em; font-size: 14px; color: #3A4658; max-width: 400px; }
+.lg-status[data-kind="error"] { color: #A3302A; }
+.lg-status[data-kind="ok"] { color: #17704A; }
+.lg-page :focus-visible { outline: 2px solid #3568A0; outline-offset: 2px; }
 
-.lx-form { max-width: 380px; margin: 30px auto 0; text-align: left; display: flex; flex-direction: column; gap: 18px; }
-.lx-field label { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-2); }
-.lx-field label span { font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
-.lx-field input {
-    width: 100%; margin-top: 6px; padding: 10px 2px; font: inherit; font-size: 16px; color: #FFFFFF;
-    background: transparent; border: 0; border-bottom: 1px solid rgba(232, 238, 245, .35); border-radius: 0;
+/* 이미지 패널 */
+.lg-visual { position: relative; border-radius: var(--r); overflow: hidden; min-height: 560px; color: #FFFFFF; }
+.lg-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lg-brand { position: absolute; top: 24px; left: 26px; font-size: 24px; font-weight: 800; letter-spacing: .01em; color: #FFFFFF; }
+.lg-quote {
+    position: absolute; left: 22px; right: 22px; bottom: calc(var(--notch-h) + 18px);
+    padding: 22px 24px; border-radius: 12px;
+    background: rgba(15, 30, 55, .42); border: 1px solid rgba(255, 255, 255, .22);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.lx-field input::placeholder { color: #7D8DA3; }
-.lx-field input:focus { outline: none; border-bottom-color: var(--glow); box-shadow: 0 1px 0 var(--glow); }
-.lx-help { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
-.lx-form .lx-btn { margin-top: 8px; width: 100%; }
+.lg-quote-text { font-size: 22px; line-height: 1.45; font-weight: 600; color: #FFFFFF; }
+.lg-quote-meta { margin-top: 16px; display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; color: #C8D5E6; }
+.lg-quote-meta b { color: #FFFFFF; font-size: 14.5px; letter-spacing: .04em; }
+/* 오른쪽 아래 홈: 카드 흰색으로 덮고 양쪽 모서리를 둥글게 */
+.lg-notch {
+    position: absolute; right: 0; bottom: 0; width: var(--notch-w); height: var(--notch-h);
+    background: #FFFFFF; border-top-left-radius: var(--r);
+    display: flex; gap: 12px; justify-content: flex-end; align-items: flex-end; padding: 0 0 0 14px;
+}
+.lg-notch::before, .lg-notch::after {
+    content: ""; position: absolute; width: var(--r); height: var(--r);
+    background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), #FFFFFF var(--r));
+}
+.lg-notch::before { bottom: 0; right: 100%; }
+.lg-notch::after { bottom: 100%; right: 0; }
+.lg-arrow {
+    width: 76px; height: 56px; display: grid; place-items: center; cursor: pointer;
+    background: #FFFFFF; border: 1px solid #B9C4D2; border-radius: 10px; color: #0F1B2D;
+}
+.lg-arrow:hover { border-color: #3568A0; color: #3568A0; }
+.lg-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.lx-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); background: #121924; }
-.lx-steps li { padding: 24px 28px 26px; text-align: center; border-top: 1px solid rgba(255, 255, 255, .05); }
-.lx-steps li + li { border-left: 1px solid rgba(255, 255, 255, .05); }
-.lx-steps h2 { font-size: 13.5px; font-weight: 700; letter-spacing: .14em; color: var(--ink-3); margin-bottom: 8px; }
-.lx-steps p { font-size: 13.5px; color: #8E9DB2; line-height: 1.6; }
-.lx-steps .is-key { background: #212D3E; }
-.lx-steps .is-key h2 { color: #FFFFFF; }
-.lx-steps .is-key p { color: var(--ink-2); }
-.lx-stage .skip-link { color: #0D1726; }
-
-@media (prefers-reduced-motion: reduce) { .lx-light, .lx-btn { transition: none; } }
-
-@media (max-width: 760px) {
-    .lx-stage { padding: 0; align-items: stretch; }
-    .lx-frame { border: 0; box-shadow: none; display: flex; flex-direction: column; min-height: 100vh; }
-    .lx-top { padding: 18px 20px; }
-    .lx-nav { gap: 14px; }
-    .lx-nav a:not(.lx-back) { display: none; }
-    .lx-cord { height: 92px; }
-    .lx-cap { top: 90px; left: -12px; width: 24px; height: 20px; }
-    .lx-light { top: 106px; left: -24px; width: 48px; height: 48px; }
-    .lx-hero { padding: 120px 20px 40px; flex: 1; }
-    .lx-ghost { top: 118px; font-size: 46px; letter-spacing: .24em; margin-right: -.24em; }
-    .lx-title { font-size: 26px; letter-spacing: .22em; margin-right: -.22em; }
-    .lx-sub { font-size: 11px; letter-spacing: .35em; margin-right: -.35em; margin-top: 16px; }
-    .lx-lead { font-size: 14.5px; margin-top: 20px; }
-    .lx-btn { width: 100%; min-width: 0; }
-    .lx-steps { grid-template-columns: 1fr; }
-    .lx-steps li { text-align: left; padding: 16px 20px; }
-    .lx-steps li + li { border-left: 0; }
-    .lx-steps h2 { margin-bottom: 4px; }
+@media (max-width: 900px) {
+    .lg-page { padding: 16px 12px; align-items: flex-start; }
+    .lg-card { grid-template-columns: 1fr; min-height: 0; gap: 22px; padding: 18px; border-radius: 26px; --notch-w: 140px; --notch-h: 58px; }
+    .lg-form-side { padding: 6px 6px 0; }
+    .lg-view { padding: 24px 0 0; max-width: none; }
+    .lg-title { font-size: 27px; }
+    .lg-btn { margin-top: 24px; }
+    .lg-or { margin: 22px 0 14px; }
+    .lg-visual { min-height: 400px; }
+    .lg-brand { font-size: 19px; top: 18px; left: 20px; }
+    .lg-quote { left: 14px; right: 14px; padding: 16px 18px; }
+    .lg-quote-text { font-size: 17.5px; }
+    .lg-arrow { width: 58px; height: 46px; }
 }
