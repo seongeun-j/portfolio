@@ -13,6 +13,8 @@
         if (!statusEl) return;
         statusEl.textContent = msg;
         statusEl.dataset.kind = kind || "info";
+        const stage = document.querySelector(".lx-stage");
+        if (stage) stage.dataset.state = kind || "info";
     }
 
     // ---------- base64url <-> ArrayBuffer ----------
@@ -116,23 +118,6 @@
     if (showSignup) showSignup.addEventListener("click", () => showView("signup"));
     if (showLogin) showLogin.addEventListener("click", () => showView("login"));
     if (location.hash === "#signup") showView("signup");
-
-    // ---------- 로그인 패널 오른쪽 위 홈 (유리 배경이라 clip-path로 깎음) ----------
-    const panel = document.querySelector(".login-panel");
-    if (panel && window.CSS && CSS.supports("clip-path", "path('M0 0')")) {
-        const carve = () => {
-            const cs = getComputedStyle(panel);
-            const N = parseFloat(cs.getPropertyValue("--notch")) || 84;
-            const r = parseFloat(cs.getPropertyValue("--r")) || 20;
-            const W = panel.offsetWidth, H = panel.offsetHeight;
-            panel.style.clipPath = `path('M ${r} 0 H ${W - N - r} A ${r} ${r} 0 0 1 ${W - N} ${r} V ${N - r} ` +
-                `A ${r} ${r} 0 0 0 ${W - N + r} ${N} H ${W - r} A ${r} ${r} 0 0 1 ${W} ${N + r} V ${H - r} ` +
-                `A ${r} ${r} 0 0 1 ${W - r} ${H} H ${r} A ${r} ${r} 0 0 1 0 ${H - r} V ${r} A ${r} ${r} 0 0 1 ${r} 0 Z')`;
-            panel.classList.add("has-notch");
-        };
-        carve();
-        if (window.ResizeObserver) new ResizeObserver(carve).observe(panel);
-    }
 
     // ---------- 로그인 화면 ----------
     const loginBtn = document.getElementById("login-btn");
