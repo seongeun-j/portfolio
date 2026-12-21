@@ -13,6 +13,12 @@
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
 <main id="main" class="login-stage">
+    <svg class="stage-mark" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="34"/>
+        <line x1="4" y1="100" x2="196" y2="100"/><line x1="100" y1="4" x2="100" y2="196"/>
+        <line x1="32" y1="32" x2="168" y2="168"/><line x1="168" y1="32" x2="32" y2="168"/>
+    </svg>
+    <span class="orb orb-1" aria-hidden="true"></span><span class="orb orb-2" aria-hidden="true"></span><span class="orb orb-3" aria-hidden="true"></span>
     <div class="login-shell">
         <!-- 왼쪽: 로그인 / 가입 -->
         <section class="login-form-side" aria-labelledby="login-title">
@@ -66,8 +72,9 @@
         </section>
 
         <!-- 오른쪽: 안내 패널 (오른쪽 위가 둥글게 파인 모양) -->
-        <aside class="login-panel" aria-label="패스키 안내">
+        <aside class="login-panel-wrap" aria-label="패스키 안내">
             <span class="panel-notch" aria-hidden="true"><span class="notch-badge"><svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span></span>
+          <div class="login-panel">
 
             <p class="panel-kicker">// passkey auth flow</p>
             <h2 class="panel-title">비밀번호 없이, <br>패스키로.</h2>
@@ -88,6 +95,7 @@
                     <div><dt>session</dt><dd>HttpOnly 쿠키</dd></div>
                 </dl>
             </div>
+          </div>
         </aside>
     </div>
 </main>
