@@ -4,6 +4,11 @@ import random
 from pathlib import Path
 
 app = Flask(__name__)
+app.json.ensure_ascii = False  # 응답 JSON의 한글을 그대로 보여 준다
+
+# 과제 8 · 패스키 인증과 비공개 영역 (auth.py)
+from auth import bp as auth_bp
+app.register_blueprint(auth_bp)
 
 
 # ==========================================================
@@ -56,7 +61,7 @@ ARCHIVE = [
     {"title": "Linux · Docker / Zero Trust", "stack": "인프라 · 자동화 실습", "url": "", "status": "wip"},
     {"title": "공공데이터 · 머신러닝", "stack": "데이터 수집 · 분석 · 시각화", "url": "", "status": "wip"},
     {"title": "미니어처 마을", "stack": "콘텐츠 · 디자인", "url": "", "status": "wip"},
-    {"title": "WebAuthn 패스키 인증", "stack": "인증 · 접근 통제 · 과제 8", "url": "", "status": "wip"},
+    {"title": "WebAuthn 패스키 인증", "stack": "인증 · 접근 통제 · 과제 8", "url": "/login", "status": "live"},
     {"title": "자기소개 웹사이트", "stack": "Flask · HTML · CSS · JS · 접근성", "url": LINKS["source"], "status": "live"},
     {"title": "Form 실습", "stack": "Flask · 입력과 결과", "url": "/practice/form", "status": "live"},
     {"title": "Daegle", "stack": "검색 화면 UI", "url": "/practice/daegle", "status": "live"},
