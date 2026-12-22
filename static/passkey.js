@@ -102,20 +102,22 @@
     // ---------- 로그인 ↔ 가입 화면 전환 ----------
     const viewLogin = document.getElementById("view-login");
     const viewSignup = document.getElementById("view-signup");
-    function showView(which) {
+    function showView(which, moveFocus) {
         if (!viewLogin || !viewSignup) return;
         const signup = which === "signup";
         viewLogin.hidden = signup;
         viewSignup.hidden = !signup;
+        document.querySelectorAll(".pk-tab[data-view], .pk-pill[data-view]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.view === which)));
         say("");
-        const focusEl = signup ? document.getElementById("su-username") : document.getElementById("login-btn");
-        if (focusEl) focusEl.focus();
+        if (moveFocus !== false) {
+            const focusEl = signup ? document.getElementById("su-username") : document.getElementById("login-btn");
+            if (focusEl) focusEl.focus();
+        }
     }
-    const showSignup = document.getElementById("show-signup");
-    const showLogin = document.getElementById("show-login");
-    if (showSignup) showSignup.addEventListener("click", () => showView("signup"));
-    if (showLogin) showLogin.addEventListener("click", () => showView("login"));
-    if (location.hash === "#signup") showView("signup");
+    document.querySelectorAll("[data-view]").forEach((b) =>
+        b.addEventListener("click", () => showView(b.dataset.view)));
+    if (viewLogin) showView(location.hash === "#signup" ? "signup" : "login", false);
 
     // ---------- 오른쪽 패널: 패스키 3단계 넘기기 ----------
     const quote = document.getElementById("lg-quote");
