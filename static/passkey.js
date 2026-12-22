@@ -99,6 +99,47 @@
         return true;
     }
 
+    // ---------- 로그인 ↔ 가입 화면 전환 ----------
+    const viewLogin = document.getElementById("view-login");
+    const viewSignup = document.getElementById("view-signup");
+    function showView(which, moveFocus) {
+        if (!viewLogin || !viewSignup) return;
+        const signup = which === "signup";
+        viewLogin.hidden = signup;
+        viewSignup.hidden = !signup;
+        document.querySelectorAll(".pk-tab[data-view], .pk-pill[data-view]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.view === which)));
+        say("");
+        if (moveFocus !== false) {
+            const focusEl = signup ? document.getElementById("su-username") : document.getElementById("login-btn");
+            if (focusEl) focusEl.focus();
+        }
+    }
+    document.querySelectorAll("[data-view]").forEach((b) =>
+        b.addEventListener("click", () => showView(b.dataset.view)));
+    if (viewLogin) showView(location.hash === "#signup" ? "signup" : "login", false);
+
+    // ---------- 오른쪽 패널: 패스키 3단계 넘기기 ----------
+    const quote = document.getElementById("lg-quote");
+    if (quote) {
+        const steps = [
+            ["로그인할 때마다 서버가 새 일회용 챌린지를 보냅니다.", "01 · CHALLENGE", "같은 응답을 다시 써도 열리지 않습니다"],
+            ["기기 안의 개인키로 서명합니다. 개인키는 기기 밖으로 나오지 않습니다.", "02 · SIGN", "지문·얼굴 인식이나 화면 잠금으로 확인"],
+            ["서버는 저장해 둔 공개키로 서명을 확인한 뒤에만 엽니다.", "03 · VERIFY", "서버에는 공개키와 자격 증명 ID만 저장"],
+        ];
+        let idx = 0;
+        const textEl = quote.querySelector(".lg-quote-text");
+        const metaB = quote.querySelector(".lg-quote-meta b");
+        const metaS = quote.querySelector(".lg-quote-meta span");
+        const show = (n) => {
+            idx = (n + steps.length) % steps.length;
+            [textEl.textContent, metaB.textContent, metaS.textContent] = steps[idx];
+        };
+        const prev = document.getElementById("lg-prev"), next = document.getElementById("lg-next");
+        if (prev) prev.addEventListener("click", () => show(idx - 1));
+        if (next) next.addEventListener("click", () => show(idx + 1));
+    }
+
     // ---------- 로그인 화면 ----------
     const loginBtn = document.getElementById("login-btn");
     if (loginBtn) {
